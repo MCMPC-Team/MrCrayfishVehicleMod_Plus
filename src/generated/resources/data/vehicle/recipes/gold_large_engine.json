@@ -10,10 +10,10 @@
       "tag": "forge:ingots/gold"
     },
     "E": {
-      "item": "vehicle:iron_large_engine"
+      "item": "cvm:iron_large_engine"
     }
   },
   "result": {
-    "item": "vehicle:gold_large_engine"
+    "item": "cvm:gold_large_engine"
   }
 }

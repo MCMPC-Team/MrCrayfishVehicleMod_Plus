@@ -8,10 +8,10 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "function": "vehicle:copy_fluid_tanks"
+              "function": "cvm:copy_fluid_tanks"
             }
           ],
-          "name": "vehicle:industrial_fuel_drum"
+          "name": "cvm:industrial_fuel_drum"
         }
       ],
       "conditions": [

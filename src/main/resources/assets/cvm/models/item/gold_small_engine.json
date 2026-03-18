@@ -1,0 +1,6 @@
+{
+    "parent": "cvm:item/small_engine",
+    "textures": {
+        "small_engine": "cvm:model/gold_small_engine"
+    }
+}

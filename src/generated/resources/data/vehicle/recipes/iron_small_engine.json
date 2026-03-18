@@ -13,13 +13,13 @@
       "item": "minecraft:repeater"
     },
     "P": {
-      "item": "vehicle:panel"
+      "item": "cvm:panel"
     },
     "F": {
       "item": "minecraft:furnace"
     }
   },
   "result": {
-    "item": "vehicle:iron_small_engine"
+    "item": "cvm:iron_small_engine"
   }
 }

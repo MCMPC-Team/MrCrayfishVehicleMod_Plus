@@ -1,0 +1,6 @@
+{
+	"parent": "cvm:block/fluid_pipe",
+	"textures": {
+		"fluid_pipe": "cvm:model/disabled_fluid_pipe"
+	}
+}

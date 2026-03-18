@@ -33,11 +33,11 @@
         }
     ],
     "extended": {
-        "vehicle:powered": {
+        "cvm:powered": {
             "maxSteeringAngle": 45.0,
             "energyCapacity": 12000.0,
             "energyConsumptionPerTick": 0.225,
-            "engineType": "vehicle:small_motor",
+            "engineType": "cvm:small_motor",
             "enginePower": 12.0,
             "maxEnginePitch": 1.2,
             "ignitionTransform": {
@@ -48,20 +48,20 @@
             "canLockWithKey": false,
             "frontAxleOffset": 14.0,
             "rearAxleOffset": -6.7,
-            "engineSound": "vehicle:entity.moped.engine"
+            "engineSound": "cvm:entity.moped.engine"
         }
     },
     "cosmetics": [
         {
-            "id": "vehicle:seat",
+            "id": "cvm:seat",
             "offset": [ 0.0, 7.0, -6.5 ]
         },
         {
-            "id": "vehicle:tray",
+            "id": "cvm:tray",
             "offset": [ 0.0, 7.0, -6.5 ]
         },
         {
-            "id": "vehicle:front_lights",
+            "id": "cvm:front_lights",
             "offset": [ 0.0, 10.0, 10.172 ]
         }
     ]

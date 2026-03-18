@@ -13,10 +13,10 @@
       "item": "minecraft:bucket"
     },
     "P": {
-      "item": "vehicle:panel"
+      "item": "cvm:panel"
     }
   },
   "result": {
-    "item": "vehicle:fuel_drum"
+    "item": "cvm:fuel_drum"
   }
 }

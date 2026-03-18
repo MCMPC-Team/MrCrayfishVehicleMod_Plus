@@ -2,7 +2,7 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "vehicle:industrial_jerry_can"
+      "cvm:industrial_jerry_can"
     ]
   },
   "criteria": {
@@ -21,7 +21,7 @@
       "conditions": {
         "items": [
           {
-            "item": "vehicle:jerry_can"
+            "item": "cvm:jerry_can"
           }
         ]
       }
@@ -29,7 +29,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "vehicle:industrial_jerry_can"
+        "recipe": "cvm:industrial_jerry_can"
       }
     }
   },

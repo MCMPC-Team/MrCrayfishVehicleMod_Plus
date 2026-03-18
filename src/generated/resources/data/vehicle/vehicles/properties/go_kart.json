@@ -49,10 +49,10 @@
         "distance": 4.0
     },
     "extended": {
-        "vehicle:powered": {
+        "cvm:powered": {
             "maxSteeringAngle": 20.0,
             "energyConsumptionPerTick": 0.5,
-            "engineType": "vehicle:small_motor",
+            "engineType": "cvm:small_motor",
             "enginePower": 18.0,
             "minEnginePitch": 0.9,
             "maxEnginePitch": 2.0,
@@ -67,7 +67,7 @@
             "canLockWithKey": false,
             "frontAxleOffset": 9.0,
             "rearAxleOffset": -9.5,
-            "engineSound": "vehicle:entity.go_kart.engine"
+            "engineSound": "cvm:entity.go_kart.engine"
         }
     }
 }

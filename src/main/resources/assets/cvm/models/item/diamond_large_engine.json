@@ -1,0 +1,6 @@
+{
+	"parent": "cvm:item/large_engine",
+	"textures": {
+		"large_engine": "cvm:model/diamond_large_engine"
+	}
+}

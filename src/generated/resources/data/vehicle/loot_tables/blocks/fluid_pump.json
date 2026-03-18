@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "vehicle:fluid_pump"
+          "name": "cvm:fluid_pump"
         }
       ],
       "conditions": [

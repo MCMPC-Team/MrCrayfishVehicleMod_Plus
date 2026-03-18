@@ -1,0 +1,6 @@
+{
+	"parent": "cvm:block/fluid_pump",
+	"textures": {
+		"fluid_pump": "cvm:model/disabled_fluid_pump"
+	}
+}

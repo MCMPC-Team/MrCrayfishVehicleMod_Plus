@@ -2,7 +2,7 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "vehicle:jerry_can"
+      "cvm:jerry_can"
     ]
   },
   "criteria": {
@@ -29,7 +29,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "vehicle:jerry_can"
+        "recipe": "cvm:jerry_can"
       }
     }
   },

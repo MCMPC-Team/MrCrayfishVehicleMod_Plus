@@ -1,6 +1,6 @@
 {
-  "type": "vehicle:workstation",
-  "vehicle": "vehicle:off_roader",
+  "type": "cvm:workstation",
+  "vehicle": "cvm:off_roader",
   "materials": [
     {
       "tag": "forge:ingots/iron",
@@ -19,7 +19,7 @@
       "count": 12
     },
     {
-      "item": "vehicle:panel",
+      "item": "cvm:panel",
       "count": 24
     }
   ]

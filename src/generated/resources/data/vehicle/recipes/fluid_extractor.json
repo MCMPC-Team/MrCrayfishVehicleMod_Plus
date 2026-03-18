@@ -19,10 +19,10 @@
       "item": "minecraft:redstone_block"
     },
     "E": {
-      "item": "vehicle:iron_electric_engine"
+      "item": "cvm:iron_electric_engine"
     }
   },
   "result": {
-    "item": "vehicle:fluid_extractor"
+    "item": "cvm:fluid_extractor"
   }
 }

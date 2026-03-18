@@ -1,0 +1,80 @@
+{
+    "variants": {
+        "facing=north": [
+            {
+                "model": "cvm:block/workstation",
+                "weight": 30,
+                "y": 0
+            }, {
+                "model": "cvm:block/workstation_paper",
+                "weight": 5,
+                "y": 0
+            }, {
+                "model": "cvm:block/workstation_coffee",
+                "weight": 5,
+                "y": 0
+            }, {
+                "model": "cvm:block/workstation_blizzard",
+                "weight": 1,
+                "y": 0
+            }
+        ],
+        "facing=east": [
+            {
+                "model": "cvm:block/workstation",
+                "weight": 30,
+                "y": 90
+            }, {
+                "model": "cvm:block/workstation_paper",
+                "weight": 5,
+                "y": 90
+            }, {
+                "model": "cvm:block/workstation_coffee",
+                "weight": 5,
+                "y": 90
+            }, {
+                "model": "cvm:block/workstation_blizzard",
+                "weight": 1,
+                "y": 90
+            }
+        ],
+        "facing=south": [
+            {
+                "model": "cvm:block/workstation",
+                "weight": 30,
+                "y": 180
+            }, {
+                "model": "cvm:block/workstation_paper",
+                "weight": 5,
+                "y": 180
+            }, {
+                "model": "cvm:block/workstation_coffee",
+                "weight": 5,
+                "y": 180
+            }, {
+                "model": "cvm:block/workstation_blizzard",
+                "weight": 1,
+                "y": 180
+            }
+        ],
+        "facing=west": [
+            {
+                "model": "cvm:block/workstation",
+                "weight": 30,
+                "y": 270
+            }, {
+                "model": "cvm:block/workstation_paper",
+                "weight": 5,
+                "y": 270
+            }, {
+                "model": "cvm:block/workstation_coffee",
+                "weight": 5,
+                "y": 270
+            }, {
+                "model": "cvm:block/workstation_blizzard",
+                "weight": 1,
+                "y": 270
+            }
+        ]
+    }
+}

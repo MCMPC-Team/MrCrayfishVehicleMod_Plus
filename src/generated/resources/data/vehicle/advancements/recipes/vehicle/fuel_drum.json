@@ -2,7 +2,7 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "vehicle:fuel_drum"
+      "cvm:fuel_drum"
     ]
   },
   "criteria": {
@@ -31,7 +31,7 @@
       "conditions": {
         "items": [
           {
-            "item": "vehicle:panel"
+            "item": "cvm:panel"
           }
         ]
       }
@@ -39,7 +39,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "vehicle:fuel_drum"
+        "recipe": "cvm:fuel_drum"
       }
     }
   },

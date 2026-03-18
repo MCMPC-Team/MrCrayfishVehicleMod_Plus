@@ -2,7 +2,7 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "vehicle:traffic_cone"
+      "cvm:traffic_cone"
     ]
   },
   "criteria": {
@@ -29,7 +29,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "vehicle:traffic_cone"
+        "recipe": "cvm:traffic_cone"
       }
     }
   },

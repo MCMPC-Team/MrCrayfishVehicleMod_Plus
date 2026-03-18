@@ -2,7 +2,7 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "vehicle:diamond_electric_engine"
+      "cvm:diamond_electric_engine"
     ]
   },
   "criteria": {
@@ -21,7 +21,7 @@
       "conditions": {
         "items": [
           {
-            "item": "vehicle:gold_electric_engine"
+            "item": "cvm:gold_electric_engine"
           }
         ]
       }
@@ -29,7 +29,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "vehicle:diamond_electric_engine"
+        "recipe": "cvm:diamond_electric_engine"
       }
     }
   },

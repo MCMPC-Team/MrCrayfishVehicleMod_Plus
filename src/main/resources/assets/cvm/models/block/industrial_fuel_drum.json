@@ -1,0 +1,6 @@
+{
+	"parent": "cvm:block/fuel_drum",
+	"textures": {
+		"fuel_drum": "cvm:model/industrial_fuel_drum"
+	}
+}

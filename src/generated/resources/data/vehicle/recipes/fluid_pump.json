@@ -23,7 +23,7 @@
     }
   },
   "result": {
-    "item": "vehicle:fluid_pump",
+    "item": "cvm:fluid_pump",
     "count": 2
   }
 }

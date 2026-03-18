@@ -1,6 +1,6 @@
 {
-  "type": "vehicle:workstation",
-  "vehicle": "vehicle:golf_cart",
+  "type": "cvm:workstation",
+  "vehicle": "cvm:golf_cart",
   "materials": [
     {
       "tag": "forge:ingots/iron",
@@ -19,7 +19,7 @@
       "count": 12
     },
     {
-      "item": "vehicle:panel",
+      "item": "cvm:panel",
       "count": 16
     }
   ]

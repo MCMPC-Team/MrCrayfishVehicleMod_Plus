@@ -10,10 +10,10 @@
       "tag": "forge:ingots/gold"
     },
     "J": {
-      "item": "vehicle:jerry_can"
+      "item": "cvm:jerry_can"
     }
   },
   "result": {
-    "item": "vehicle:industrial_jerry_can"
+    "item": "cvm:industrial_jerry_can"
   }
 }

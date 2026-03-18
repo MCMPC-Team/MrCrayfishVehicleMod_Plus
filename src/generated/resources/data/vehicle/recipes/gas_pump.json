@@ -13,16 +13,16 @@
       "item": "minecraft:redstone_block"
     },
     "P": {
-      "item": "vehicle:fluid_pump"
+      "item": "cvm:fluid_pump"
     },
     "F": {
-      "item": "vehicle:fuel_drum"
+      "item": "cvm:fuel_drum"
     },
     "G": {
       "tag": "forge:ingots/gold"
     }
   },
   "result": {
-    "item": "vehicle:gas_pump"
+    "item": "cvm:gas_pump"
   }
 }

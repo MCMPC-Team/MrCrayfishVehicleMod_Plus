@@ -10,10 +10,10 @@
       "tag": "forge:ingots/gold"
     },
     "F": {
-      "item": "vehicle:fuel_drum"
+      "item": "cvm:fuel_drum"
     }
   },
   "result": {
-    "item": "vehicle:industrial_fuel_drum"
+    "item": "cvm:industrial_fuel_drum"
   }
 }

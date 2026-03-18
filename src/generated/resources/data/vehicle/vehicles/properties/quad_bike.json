@@ -50,9 +50,9 @@
         }
     ],
     "extended": {
-        "vehicle:powered": {
+        "cvm:powered": {
             "energyCapacity": 20000.0,
-            "engineType": "vehicle:small_motor",
+            "engineType": "cvm:small_motor",
             "renderEngine": true,
             "engineTransform": {
                 "translate": [ 0.0, 1.0, -1.0 ],
@@ -72,7 +72,7 @@
             },
             "frontAxleOffset": 9.5,
             "rearAxleOffset": -11.0,
-            "engineSound": "vehicle:entity.quad_bike.engine"
+            "engineSound": "cvm:entity.quad_bike.engine"
         }
     }
 }

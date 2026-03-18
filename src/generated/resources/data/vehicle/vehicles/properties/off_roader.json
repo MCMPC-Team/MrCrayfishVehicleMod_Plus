@@ -58,9 +58,9 @@
         "distance": 6.0
     },
     "extended": {
-        "vehicle:powered": {
+        "cvm:powered": {
             "energyCapacity": 25000.0,
-            "engineType": "vehicle:large_motor",
+            "engineType": "cvm:large_motor",
             "enginePower": 16.0,
             "minEnginePitch": 0.8,
             "maxEnginePitch": 1.6,
@@ -76,7 +76,7 @@
             },
             "frontAxleOffset": 14.5,
             "rearAxleOffset": -14.5,
-            "engineSound": "vehicle:entity.jet_ski.engine"
+            "engineSound": "cvm:entity.jet_ski.engine"
         }
     }
 }

@@ -60,10 +60,10 @@
         "distance": 6.0
     },
     "extended": {
-        "vehicle:powered": {
+        "cvm:powered": {
             "energyCapacity": 30000.0,
             "energyConsumptionPerTick": 0.375,
-            "engineType": "vehicle:large_motor",
+            "engineType": "cvm:large_motor",
             "enginePower": 14.0,
             "minEnginePitch": 0.75,
             "fuelFillerTransform": {
@@ -78,82 +78,82 @@
             },
             "frontAxleOffset": 13.5,
             "rearAxleOffset": -13.5,
-            "engineSound": "vehicle:entity.mini_bus.engine"
+            "engineSound": "cvm:entity.mini_bus.engine"
         }
     },
     "cosmetics": [
         {
-            "id": "vehicle:left_door",
+            "id": "cvm:left_door",
             "offset": [ 11.5, 5.0, 20.5 ],
             "actions": [
                 {
-                    "id": "vehicle:openable",
+                    "id": "cvm:openable",
                     "rotation": {
                         "axis": "y",
                         "angle": -75.0,
                         "animationLength": 12
                     },
                     "sound": {
-                        "open": "vehicle:entity.vehicle.door.open",
-                        "close": "vehicle:entity.vehicle.door.close"
+                        "open": "cvm:entity.vehicle.door.open",
+                        "close": "cvm:entity.vehicle.door.close"
                     }
                 }
             ]
         },
         {
-            "id": "vehicle:dashboard",
+            "id": "cvm:dashboard",
             "offset": [ 0.0, 5.0, 16.0 ]
         },
         {
-            "id": "vehicle:left_sliding_door",
+            "id": "cvm:left_sliding_door",
             "offset": [ 11.5, 5.0, -7.5 ],
             "actions": [
                 {
-                    "id": "vehicle:openable",
+                    "id": "cvm:openable",
                     "rotation": {
                         "axis": "y",
                         "angle": 105.0,
                         "animationLength": 20
                     },
                     "sound": {
-                        "open": "vehicle:entity.vehicle.door.open",
-                        "close": "vehicle:entity.vehicle.door.close"
+                        "open": "cvm:entity.vehicle.door.open",
+                        "close": "cvm:entity.vehicle.door.close"
                     }
                 }
             ]
         },
         {
-            "id": "vehicle:right_door",
+            "id": "cvm:right_door",
             "offset": [ -11.5, 5.0, 20.5 ],
             "actions": [
                 {
-                    "id": "vehicle:openable",
+                    "id": "cvm:openable",
                     "rotation": {
                         "axis": "y",
                         "angle": 75.0,
                         "animationLength": 12
                     },
                     "sound": {
-                        "open": "vehicle:entity.vehicle.door.open",
-                        "close": "vehicle:entity.vehicle.door.close"
+                        "open": "cvm:entity.vehicle.door.open",
+                        "close": "cvm:entity.vehicle.door.close"
                     }
                 }
             ]
         },
         {
-            "id": "vehicle:roof",
+            "id": "cvm:roof",
             "offset": [ 0.0, 22.0, 0.0 ]
         },
         {
-            "id": "vehicle:rear",
+            "id": "cvm:rear",
             "offset": [ 0.0, 6.0, -22.0 ]
         },
         {
-            "id": "vehicle:roof_frame",
+            "id": "cvm:roof_frame",
             "offset": [ 0.0, 13.0, 0.0 ]
         },
         {
-            "id": "vehicle:seat",
+            "id": "cvm:seat",
             "offset": [ 0.0, 5.0, 0.0 ]
         }
     ]

@@ -2,7 +2,7 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "vehicle:gold_large_engine"
+      "cvm:gold_large_engine"
     ]
   },
   "criteria": {
@@ -21,7 +21,7 @@
       "conditions": {
         "items": [
           {
-            "item": "vehicle:iron_large_engine"
+            "item": "cvm:iron_large_engine"
           }
         ]
       }
@@ -29,7 +29,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "vehicle:gold_large_engine"
+        "recipe": "cvm:gold_large_engine"
       }
     }
   },

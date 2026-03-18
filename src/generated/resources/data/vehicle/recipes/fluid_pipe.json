@@ -17,7 +17,7 @@
     }
   },
   "result": {
-    "item": "vehicle:fluid_pipe",
+    "item": "cvm:fluid_pipe",
     "count": 8
   }
 }

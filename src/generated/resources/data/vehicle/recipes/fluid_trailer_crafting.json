@@ -1,13 +1,13 @@
 {
-  "type": "vehicle:workstation",
-  "vehicle": "vehicle:fluid_trailer",
+  "type": "cvm:workstation",
+  "vehicle": "cvm:fluid_trailer",
   "materials": [
     {
       "tag": "forge:ingots/iron",
       "count": 48
     },
     {
-      "item": "vehicle:panel",
+      "item": "cvm:panel",
       "count": 8
     }
   ]

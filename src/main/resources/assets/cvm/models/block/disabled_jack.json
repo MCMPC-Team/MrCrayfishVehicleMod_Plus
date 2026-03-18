@@ -1,0 +1,6 @@
+{
+	"parent": "cvm:block/jack",
+	"textures": {
+		"jack": "cvm:model/disabled_jack"
+	}
+}

@@ -2,7 +2,7 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "vehicle:fluid_pump"
+      "cvm:fluid_pump"
     ]
   },
   "criteria": {
@@ -59,7 +59,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "vehicle:fluid_pump"
+        "recipe": "cvm:fluid_pump"
       }
     }
   },

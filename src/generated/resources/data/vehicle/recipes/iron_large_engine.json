@@ -13,7 +13,7 @@
       "item": "minecraft:redstone"
     },
     "P": {
-      "item": "vehicle:panel"
+      "item": "cvm:panel"
     },
     "F": {
       "item": "minecraft:furnace"
@@ -23,6 +23,6 @@
     }
   },
   "result": {
-    "item": "vehicle:iron_large_engine"
+    "item": "cvm:iron_large_engine"
   }
 }

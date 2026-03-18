@@ -1,10 +1,10 @@
 {
-  "type": "vehicle:fluid_extractor",
+  "type": "cvm:fluid_extractor",
   "ingredient": {
     "item": "minecraft:blaze_rod"
   },
   "result": {
-    "fluid": "vehicle:blaze_juice",
+    "fluid": "cvm:blaze_juice",
     "amount": 450
   }
 }

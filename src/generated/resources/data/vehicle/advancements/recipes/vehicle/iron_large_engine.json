@@ -2,7 +2,7 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "vehicle:iron_large_engine"
+      "cvm:iron_large_engine"
     ]
   },
   "criteria": {
@@ -31,7 +31,7 @@
       "conditions": {
         "items": [
           {
-            "item": "vehicle:panel"
+            "item": "cvm:panel"
           }
         ]
       }
@@ -59,7 +59,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "vehicle:iron_large_engine"
+        "recipe": "cvm:iron_large_engine"
       }
     }
   },

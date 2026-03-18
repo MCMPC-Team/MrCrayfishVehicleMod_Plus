@@ -1,0 +1,6 @@
+{
+    "parent": "cvm:item/electric_engine",
+    "textures": {
+        "electric_engine": "cvm:model/diamond_electric_engine"
+    }
+}

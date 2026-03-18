@@ -26,7 +26,7 @@ function initializeCoreMod() {
                 var node = getFirstMatchingMethodNode(method, Opcodes.INVOKEVIRTUAL, "func_216778_f", "()F");
                 if(node !== null) {
                     var target = node.getNext().getNext().getNext().getNext();
-                    method.instructions.insert(target, new MethodInsnNode(Opcodes.INVOKESTATIC, "com/mrcrayfish/vehicle/client/handler/CameraHandler", "setupVehicleCamera", "(Lcom/mojang/blaze3d/matrix/MatrixStack;)V"));
+                    method.instructions.insert(target, new MethodInsnNode(Opcodes.INVOKESTATIC, "com/mrcrayfish/cvm/client/handler/CameraHandler", "setupVehicleCamera", "(Lcom/mojang/blaze3d/matrix/MatrixStack;)V"));
                     method.instructions.insert(target, new VarInsnNode(Opcodes.ALOAD, 4));
                 }
                 return method;
@@ -42,7 +42,7 @@ function initializeCoreMod() {
             'transformer': function(method) {
                 var node = getFirstMatchingMethodNode(method, Opcodes.INVOKEVIRTUAL, "func_216772_a", "(Lnet/minecraft/world/IBlockReader;Lnet/minecraft/entity/Entity;ZZF)V");
                 if(node !== null) {
-                    method.instructions.insert(node, new MethodInsnNode(Opcodes.INVOKESTATIC, "com/mrcrayfish/vehicle/client/handler/CameraHandler", "setupShaderCamera", "(Lnet/minecraft/client/renderer/ActiveRenderInfo;F)V"));
+                    method.instructions.insert(node, new MethodInsnNode(Opcodes.INVOKESTATIC, "com/mrcrayfish/cvm/client/handler/CameraHandler", "setupShaderCamera", "(Lnet/minecraft/client/renderer/ActiveRenderInfo;F)V"));
                     method.instructions.insert(node, new VarInsnNode(Opcodes.FLOAD, 2));
                     method.instructions.insert(node, new VarInsnNode(Opcodes.ALOAD, 0));
                 }
@@ -58,7 +58,7 @@ function initializeCoreMod() {
             },
             'transformer': function(method) {
                 var target = method.instructions.get(0);
-                method.instructions.insert(target, new MethodInsnNode(Opcodes.INVOKESTATIC, "com/mrcrayfish/vehicle/client/handler/CameraHandler", "onPlayerTurn", "(DD)V"));
+                method.instructions.insert(target, new MethodInsnNode(Opcodes.INVOKESTATIC, "com/mrcrayfish/cvm/client/handler/CameraHandler", "onPlayerTurn", "(DD)V"));
                 method.instructions.insert(target, new VarInsnNode(Opcodes.DLOAD, 3));
                 method.instructions.insert(target, new VarInsnNode(Opcodes.DLOAD, 1));
                 return method;

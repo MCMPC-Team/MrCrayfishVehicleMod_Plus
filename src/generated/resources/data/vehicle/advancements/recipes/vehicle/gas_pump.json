@@ -2,7 +2,7 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "vehicle:gas_pump"
+      "cvm:gas_pump"
     ]
   },
   "criteria": {
@@ -31,7 +31,7 @@
       "conditions": {
         "items": [
           {
-            "item": "vehicle:fluid_pump"
+            "item": "cvm:fluid_pump"
           }
         ]
       }
@@ -41,7 +41,7 @@
       "conditions": {
         "items": [
           {
-            "item": "vehicle:fuel_drum"
+            "item": "cvm:fuel_drum"
           }
         ]
       }
@@ -59,7 +59,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "vehicle:gas_pump"
+        "recipe": "cvm:gas_pump"
       }
     }
   },

@@ -14,19 +14,19 @@
         "distance": 9.0
     },
     "extended": {
-        "vehicle:powered": {
+        "cvm:powered": {
             "enginePower": 25.0,
             "maxEnginePitch": 1.0,
             "exhaustFumesPosition": [ -9.556, 23.5, -38.193 ],
             "fuelFillerTransform": {
                 "scale": 0.0
             },
-            "engineSound": "vehicle:entity.vehicle.helicopter_rotor"
+            "engineSound": "cvm:entity.vehicle.helicopter_rotor"
         }
     },
     "cosmetics": [
         {
-            "id": "vehicle:seat",
+            "id": "cvm:seat",
             "offset": [ 0.0, 11.0, 0.0 ]
         }
     ]

@@ -1,6 +1,6 @@
 {
-  "type": "vehicle:workstation",
-  "vehicle": "vehicle:mini_bus",
+  "type": "cvm:workstation",
+  "vehicle": "cvm:mini_bus",
   "materials": [
     {
       "tag": "forge:ingots/iron",
@@ -19,7 +19,7 @@
       "count": 12
     },
     {
-      "item": "vehicle:panel",
+      "item": "cvm:panel",
       "count": 16
     }
   ]

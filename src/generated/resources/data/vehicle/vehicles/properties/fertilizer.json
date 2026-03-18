@@ -21,7 +21,7 @@
         }
     ],
     "extended": {
-        "vehicle:trailer": {
+        "cvm:trailer": {
             "hitchOffset": -17.0
         }
     }

@@ -14,7 +14,7 @@
     }
   },
   "result": {
-    "item": "vehicle:traffic_cone",
+    "item": "cvm:traffic_cone",
     "count": 8
   }
 }

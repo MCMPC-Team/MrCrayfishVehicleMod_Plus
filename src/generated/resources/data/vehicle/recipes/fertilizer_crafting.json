@@ -1,13 +1,13 @@
 {
-  "type": "vehicle:workstation",
-  "vehicle": "vehicle:fertilizer",
+  "type": "cvm:workstation",
+  "vehicle": "cvm:fertilizer",
   "materials": [
     {
       "tag": "forge:ingots/iron",
       "count": 36
     },
     {
-      "item": "vehicle:panel",
+      "item": "cvm:panel",
       "count": 8
     }
   ]

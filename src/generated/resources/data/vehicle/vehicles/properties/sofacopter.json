@@ -11,10 +11,10 @@
         }
     ],
     "extended": {
-        "vehicle:powered": {
+        "cvm:powered": {
             "energyCapacity": 40000.0,
             "energyConsumptionPerTick": 0.5,
-            "engineType": "vehicle:small_motor",
+            "engineType": "cvm:small_motor",
             "fuelFillerTransform": {
                 "translate": [ 0.0, 1.5, 8.0 ],
                 "scale": 0.45

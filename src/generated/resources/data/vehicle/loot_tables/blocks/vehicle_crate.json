@@ -39,7 +39,7 @@
               ]
             }
           ],
-          "name": "vehicle:vehicle_crate"
+          "name": "cvm:vehicle_crate"
         }
       ],
       "conditions": [

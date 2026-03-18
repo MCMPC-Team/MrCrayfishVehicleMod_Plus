@@ -1,0 +1,6 @@
+{
+	"parent": "cvm:block/fluid_extractor",
+	"textures": {
+		"fluid_extractor": "cvm:model/disabled_fluid_extractor"
+	}
+}

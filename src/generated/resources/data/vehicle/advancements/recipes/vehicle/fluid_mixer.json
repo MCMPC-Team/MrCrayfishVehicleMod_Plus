@@ -2,7 +2,7 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "vehicle:fluid_mixer"
+      "cvm:fluid_mixer"
     ]
   },
   "criteria": {
@@ -41,7 +41,7 @@
       "conditions": {
         "items": [
           {
-            "item": "vehicle:iron_electric_engine"
+            "item": "cvm:iron_electric_engine"
           }
         ]
       }
@@ -49,7 +49,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "vehicle:fluid_mixer"
+        "recipe": "cvm:fluid_mixer"
       }
     }
   },

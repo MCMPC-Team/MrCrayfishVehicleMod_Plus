@@ -59,8 +59,8 @@
         "distance": 5.0
     },
     "extended": {
-        "vehicle:powered": {
-            "engineType": "vehicle:electric_motor",
+        "cvm:powered": {
+            "engineType": "cvm:electric_motor",
             "enginePower": 25.0,
             "maxEnginePitch": 1.0,
             "fuelFillerTransform": {
@@ -75,7 +75,7 @@
             },
             "frontAxleOffset": 16.0,
             "rearAxleOffset": -12.5,
-            "engineSound": "vehicle:entity.vehicle.helicopter_rotor"
+            "engineSound": "cvm:entity.vehicle.helicopter_rotor"
         }
     }
 }

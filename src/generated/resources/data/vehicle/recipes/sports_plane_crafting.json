@@ -1,6 +1,6 @@
 {
-  "type": "vehicle:workstation",
-  "vehicle": "vehicle:sports_plane",
+  "type": "cvm:workstation",
+  "vehicle": "cvm:sports_plane",
   "materials": [
     {
       "tag": "forge:ingots/iron",
@@ -15,7 +15,7 @@
       "count": 18
     },
     {
-      "item": "vehicle:panel",
+      "item": "cvm:panel",
       "count": 32
     }
   ]

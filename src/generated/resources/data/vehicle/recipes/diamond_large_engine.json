@@ -10,10 +10,10 @@
       "tag": "forge:gems/diamond"
     },
     "E": {
-      "item": "vehicle:gold_large_engine"
+      "item": "cvm:gold_large_engine"
     }
   },
   "result": {
-    "item": "vehicle:diamond_large_engine"
+    "item": "cvm:diamond_large_engine"
   }
 }

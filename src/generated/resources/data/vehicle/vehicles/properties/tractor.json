@@ -50,8 +50,8 @@
         "distance": 5.0
     },
     "extended": {
-        "vehicle:powered": {
-            "engineType": "vehicle:large_motor",
+        "cvm:powered": {
+            "engineType": "cvm:large_motor",
             "enginePower": 8.0,
             "minEnginePitch": 0.8,
             "maxEnginePitch": 1.6,
@@ -74,7 +74,7 @@
             },
             "frontAxleOffset": 14.0,
             "rearAxleOffset": -14.5,
-            "engineSound": "vehicle:entity.tractor.engine"
+            "engineSound": "cvm:entity.tractor.engine"
         }
     }
 }

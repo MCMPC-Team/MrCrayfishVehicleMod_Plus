@@ -2,7 +2,7 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "vehicle:fluid_extractor"
+      "cvm:fluid_extractor"
     ]
   },
   "criteria": {
@@ -51,7 +51,7 @@
       "conditions": {
         "items": [
           {
-            "item": "vehicle:iron_electric_engine"
+            "item": "cvm:iron_electric_engine"
           }
         ]
       }
@@ -59,7 +59,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "vehicle:fluid_extractor"
+        "recipe": "cvm:fluid_extractor"
       }
     }
   },

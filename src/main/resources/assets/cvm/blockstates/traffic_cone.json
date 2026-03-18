@@ -1,0 +1,5 @@
+{
+    "variants": {
+        "": { "model": "cvm:block/traffic_cone" }
+    }
+}

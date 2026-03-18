@@ -21,9 +21,9 @@
         }
     ],
     "extended": {
-        "vehicle:powered": {
+        "cvm:powered": {
             "energyConsumptionPerTick": 0.5,
-            "engineType": "vehicle:small_motor",
+            "engineType": "cvm:small_motor",
             "enginePower": 18.0,
             "minEnginePitch": 1.2,
             "maxEnginePitch": 2.2,
@@ -34,7 +34,7 @@
             },
             "fuelFillerType": "small",
             "canLockWithKey": false,
-            "engineSound": "vehicle:entity.jet_ski.engine"
+            "engineSound": "cvm:entity.jet_ski.engine"
         }
     }
 }

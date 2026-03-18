@@ -1,19 +1,19 @@
 {
     "replace": false,
     "valid_models": {
-        "vehicle:left_door": [ "vehicle:vehicle/mini_bus/cosmetics/stock_left_door" ],
-        "vehicle:dashboard": [ "vehicle:vehicle/mini_bus/cosmetics/stock_dashboard" ],
-        "vehicle:left_sliding_door": [ "vehicle:vehicle/mini_bus/cosmetics/stock_sliding_door" ],
-        "vehicle:right_door": [ "vehicle:vehicle/mini_bus/cosmetics/stock_right_door" ],
-        "vehicle:roof": [ "vehicle:vehicle/mini_bus/cosmetics/roof_racks" ],
-        "vehicle:rear": [ "vehicle:vehicle/mini_bus/cosmetics/aircon_ladder" ],
-        "vehicle:roof_frame": [
-            "vehicle:vehicle/mini_bus/cosmetics/stock_roof",
+        "cvm:left_door": [ "cvm:vehicle/mini_bus/cosmetics/stock_left_door" ],
+        "cvm:dashboard": [ "cvm:vehicle/mini_bus/cosmetics/stock_dashboard" ],
+        "cvm:left_sliding_door": [ "cvm:vehicle/mini_bus/cosmetics/stock_sliding_door" ],
+        "cvm:right_door": [ "cvm:vehicle/mini_bus/cosmetics/stock_right_door" ],
+        "cvm:roof": [ "cvm:vehicle/mini_bus/cosmetics/roof_racks" ],
+        "cvm:rear": [ "cvm:vehicle/mini_bus/cosmetics/aircon_ladder" ],
+        "cvm:roof_frame": [
+            "cvm:vehicle/mini_bus/cosmetics/stock_roof",
             {
-                "model": "vehicle:vehicle/mini_bus/cosmetics/front_roof",
-                "disables": [ "vehicle:rear", "vehicle:roof" ]
+                "model": "cvm:vehicle/mini_bus/cosmetics/front_roof",
+                "disables": [ "cvm:rear", "cvm:roof" ]
             }
         ],
-        "vehicle:seat": [ "vehicle:vehicle/mini_bus/cosmetics/stock_seat" ]
+        "cvm:seat": [ "cvm:vehicle/mini_bus/cosmetics/stock_seat" ]
     }
 }

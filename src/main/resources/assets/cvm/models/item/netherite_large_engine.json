@@ -1,0 +1,6 @@
+{
+	"parent": "cvm:item/large_engine",
+	"textures": {
+		"large_engine": "cvm:model/netherite_large_engine"
+	}
+}

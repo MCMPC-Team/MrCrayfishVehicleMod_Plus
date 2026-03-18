@@ -1,0 +1,101 @@
+{
+    "block.boost_pad.boost": {
+        "sounds": [ {"name": "cvm:block/boost_pad/boost"}]
+    },
+    "block.gas_pump.nozzle.pick_up": {
+        "sounds": [ {"name": "cvm:block/gas_pump/nozzle/pick_up"}]
+    },
+    "block.gas_pump.nozzle.put_down": {
+        "sounds": [ {"name": "cvm:block/gas_pump/nozzle/put_down"}]
+    },
+    "block.jack.head_down": {
+        "sounds": [ {"name": "cvm:block/jack/head_down"}]
+    },
+    "block.jack.head_up": {
+        "sounds": [ {"name": "cvm:block/jack/head_up"}]
+    },
+    "block.jack.air_wrench_gun": {
+        "sounds": [ {"name": "cvm:block/jack/air_wrench_gun"}]
+    },
+    "block.vehicle_crate.panel_land": {
+        "sounds": [ {"name": "cvm:block/vehicle_crate/panel_land"}]
+    },
+    "entity.dirt_bike.engine": {
+        "sounds": [ {"name": "cvm:entity/dirt_bike/engine"}]
+    },
+    "entity.go_kart.engine": {
+        "sounds": [ {"name": "cvm:entity/go_kart/engine"}]
+    },
+    "entity.jet_ski.engine": {
+        "sounds": [ {"name": "cvm:entity/jet_ski/engine"}]
+    },
+    "entity.mini_bus.engine": {
+        "sounds": [ {"name": "cvm:entity/mini_bus/engine"}]
+    },
+    "entity.moped.engine": {
+        "sounds": [ {"name": "cvm:entity/moped/engine"}]
+    },
+    "entity.quad_bike.engine": {
+        "sounds": [ {"name": "cvm:entity/quad_bike/engine"}]
+    },
+    "entity.sports_car.engine": {
+        "sounds": [ {"name": "cvm:entity/sports_car/engine"}]
+    },
+    "entity.sports_plane.engine": {
+        "sounds": [ {"name": "cvm:entity/sports_plane/engine"}]
+    },
+    "entity.tractor.engine": {
+        "sounds": [ {"name": "cvm:entity/tractor/engine"}]
+    },
+    "entity.vehicle.destroyed": {
+        "sounds": [ {"name": "cvm:entity/vehicle/destroyed"}]
+    },
+    "entity.vehicle.helicopter_rotor": {
+        "sounds": [ {"name": "cvm:entity/vehicle/helicopter_rotor"}]
+    },
+    "entity.vehicle.horn": {
+        "sounds": [ {"name": "cvm:entity/vehicle/horn"}]
+    },
+    "entity.vehicle.impact": {
+        "sounds": [ {"name": "cvm:entity/vehicle/impact"}]
+    },
+    "entity.vehicle.pick_up": {
+        "sounds": [ {"name": "cvm:entity/vehicle/pick_up"}]
+    },
+    "entity.vehicle.thud": {
+        "sounds": [ {"name": "cvm:entity/vehicle/thud"}]
+    },
+    "entity.vehicle.door.open": {
+        "sounds": [ {"name": "cvm:entity/vehicle/door/open"}]
+    },
+    "entity.vehicle.door.close": {
+        "sounds": [ {"name": "cvm:entity/vehicle/door/close"}]
+    },
+    "entity.vehicle.fuel_port.large.open": {
+        "sounds": [ {"name": "cvm:entity/vehicle/fuel_port/large/open"}]
+    },
+    "entity.vehicle.fuel_port.large.close": {
+        "sounds": [ {"name": "cvm:entity/vehicle/fuel_port/large/close"}]
+    },
+    "entity.vehicle.fuel_port.small.open": {
+        "sounds": [ {"name": "cvm:entity/vehicle/fuel_port/small/open"}]
+    },
+    "entity.vehicle.fuel_port.small.close": {
+        "sounds": [ {"name": "cvm:entity/vehicle/fuel_port/small/close"}]
+    },
+    "entity.vehicle.hood.open": {
+        "sounds": [ {"name": "cvm:entity/vehicle/hood/open"}]
+    },
+    "entity.vehicle.hood.close": {
+        "sounds": [ {"name": "cvm:entity/vehicle/hood/close"}]
+    },
+    "item.jerry_can.liquid_glug": {
+        "sounds": [ {"name": "cvm:item/jerry_can/liquid_glug"}]
+    },
+    "item.spray_can.shake": {
+        "sounds": [ {"name": "cvm:item/spray_can/shake"}]
+    },
+    "item.spray_can.spray": {
+        "sounds": [ {"name": "cvm:item/spray_can/spray"}]
+    }
+}

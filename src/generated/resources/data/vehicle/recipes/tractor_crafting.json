@@ -1,6 +1,6 @@
 {
-  "type": "vehicle:workstation",
-  "vehicle": "vehicle:tractor",
+  "type": "cvm:workstation",
+  "vehicle": "cvm:tractor",
   "materials": [
     {
       "tag": "forge:ingots/iron",
@@ -15,7 +15,7 @@
       "count": 8
     },
     {
-      "item": "vehicle:panel",
+      "item": "cvm:panel",
       "count": 16
     }
   ]
