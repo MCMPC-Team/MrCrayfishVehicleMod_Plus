@@ -1,34 +1,38 @@
-modLoader="javafml"
-loaderVersion="[36,)"
-license="GNU General Public License 3.0"
-issueTrackerURL="https://github.com/MrCrayfish/MrCrayfishVehicleMod/issues"
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "${mod_license}"
+issueTrackerURL = "https://github.com/MCMPC-Team/MrCrayfishVehicleMod_Plus/issues"
+
 
 [[mods]]
-modId="vehicle"
-version="0.45.2"
-displayName="MrCrayfish's Vehicle Mod"
-updateJSONURL="https://mrcrayfish.com/modupdatejson?id=vehicle"
-displayURL="https://mrcrayfish.com/mods?id=vehicle"
-logoFile="vehicle_mod.png"
-credits="Phylogeny https://github.com/Phylogeny"
-authors="MrCrayfish"
-description="A mod that adds vehicles into Minecraft!"
+    modId = "${mod_id}"
+    version = "${mod_version}"
+    displayName = "${mod_name}"
+    #updateJSONURL = "https://mrcrayfish.com/modupdatejson?id=vehicle"
+    #displayURL = "https://mrcrayfish.com/mods?id=vehicle"
+    logoFile = "logo.png"
+    credits="Phylogeny https://github.com/Phylogeny, MCMPC-Team https://github.com/MCMPC-Team"
+    authors = "${mod_authors}"
+    description = "${mod_description}"
 
-[[dependencies.vehicle]]
-    modId="forge"
-    mandatory=true
-    versionRange="[36.2.20,)"
-    ordering="NONE"
-    side="BOTH"
-[[dependencies.vehicle]]
-    modId="minecraft"
-    mandatory=true
-    versionRange="[1.16.5,1.17)"
-    ordering="NONE"
-    side="BOTH"
-[[dependencies.vehicle]]
-    modId="obfuscate"
-    mandatory=true
-    versionRange="[0.4.0,)"
-    ordering="AFTER"
-    side="BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId = "forge"
+    mandatory = true
+    versionRange = "${loader_version_range}"
+    ordering = "NONE"
+    side = "BOTH"
+[[dependencies."${mod_id}"]]
+    modId = "minecraft"
+    mandatory = true
+    versionRange = "${minecraft_version_range}"
+    ordering = "NONE"
+    side = "BOTH"
+[[dependencies."${mod_id}"]]
+    modId = "framework"
+    mandatory = true
+    versionRange = "${framework_version_range}"
+    ordering = "AFTER"
+    side = "BOTH"
+
+
