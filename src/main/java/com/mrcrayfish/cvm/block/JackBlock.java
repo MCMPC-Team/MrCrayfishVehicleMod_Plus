@@ -1,6 +1,6 @@
 package com.mrcrayfish.cvm.block;
 
-import com.mrcrayfish.cvm.tileentity.JackTileEntity;
+import com.mrcrayfish.cvm.block.entity.JackBlockEntity;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRenderType;
@@ -9,7 +9,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.state.BooleanProperty;
 import net.minecraft.state.StateContainer;
 import net.minecraft.state.properties.BlockStateProperties;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.Direction;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.shapes.ISelectionContext;
@@ -38,26 +38,26 @@ public class JackBlock extends RotatedObjectBlock
     @Override
     public VoxelShape getShape(BlockState state, IBlockReader worldIn, BlockPos pos, ISelectionContext context)
     {
-        TileEntity tileEntity = worldIn.getBlockEntity(pos);
-        if(tileEntity instanceof JackTileEntity)
+        BlockEntity blockEntity = worldIn.getBlockEntity(pos);
+        if(blockEntity instanceof JackBlockEntity)
         {
-            JackTileEntity jack = (JackTileEntity) tileEntity;
+            JackBlockEntity jack = (JackBlockEntity) blockEntity;
             return VoxelShapes.create(SHAPE.bounds().expandTowards(0, 0.5 * jack.getProgress(), 0));
         }
         return SHAPE;
     }
 
     @Override
-    public boolean hasTileEntity(BlockState state)
+    public boolean hasBlockEntity(BlockState state)
     {
         return true;
     }
 
     @Nullable
     @Override
-    public TileEntity createTileEntity(BlockState state, IBlockReader world)
+    public BlockEntity createBlockEntity(BlockState state, IBlockReader world)
     {
-        return new JackTileEntity();
+        return new JackBlockEntity();
     }
 
     @Override

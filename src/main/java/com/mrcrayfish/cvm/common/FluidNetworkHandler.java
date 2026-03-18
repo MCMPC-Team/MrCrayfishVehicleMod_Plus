@@ -1,10 +1,10 @@
 package com.mrcrayfish.cvm.common;
 
 import com.mrcrayfish.cvm.block.FluidPipeBlock;
-import com.mrcrayfish.cvm.tileentity.PipeTileEntity;
-import com.mrcrayfish.cvm.tileentity.PumpTileEntity;
+import com.mrcrayfish.cvm.block.entity.PipeBlockEntity;
+import com.mrcrayfish.cvm.block.entity.PumpBlockEntity;
 import net.minecraft.block.BlockState;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.RegistryKey;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -41,12 +41,12 @@ public class FluidNetworkHandler
 
     private FluidNetworkHandler() {}
 
-    public void addPipeForUpdate(PipeTileEntity tileEntity)
+    public void addPipeForUpdate(PipeBlockEntity blockEntity)
     {
-        if(!(tileEntity instanceof PumpTileEntity))
+        if(!(blockEntity instanceof PumpBlockEntity))
         {
             this.dirty = true;
-            this.pipeUpdateMap.computeIfAbsent(tileEntity.getLevel().dimension(), key -> new HashSet<>()).add(tileEntity.getBlockPos());
+            this.pipeUpdateMap.computeIfAbsent(blockEntity.getLevel().dimension(), key -> new HashSet<>()).add(blockEntity.getBlockPos());
         }
     }
 
@@ -64,12 +64,12 @@ public class FluidNetworkHandler
         {
             positions.forEach(pos ->
             {
-                TileEntity tileEntity = event.world.getBlockEntity(pos);
-                if(tileEntity instanceof PipeTileEntity)
+                BlockEntity blockEntity = event.world.getBlockEntity(pos);
+                if(blockEntity instanceof PipeBlockEntity)
                 {
-                    PipeTileEntity pipeTileEntity = (PipeTileEntity) tileEntity;
-                    BlockState state = pipeTileEntity.getBlockState();
-                    boolean disabled = pipeTileEntity.getPumps().isEmpty() || event.world.hasNeighborSignal(pos);
+                    PipeBlockEntity pipeBlockEntity = (PipeBlockEntity) blockEntity;
+                    BlockState state = pipeBlockEntity.getBlockState();
+                    boolean disabled = pipeBlockEntity.getPumps().isEmpty() || event.world.hasNeighborSignal(pos);
                     event.world.setBlock(pos, state.setValue(FluidPipeBlock.DISABLED, disabled), Constants.BlockFlags.BLOCK_UPDATE | Constants.BlockFlags.RERENDER_MAIN_THREAD);
                 }
             });

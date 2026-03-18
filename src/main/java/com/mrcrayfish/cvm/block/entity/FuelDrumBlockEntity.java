@@ -1,22 +1,22 @@
-package com.mrcrayfish.cvm.tileentity;
+package com.mrcrayfish.cvm.block.entity;
 
 import com.mrcrayfish.cvm.init.ModBlocks;
 import com.mrcrayfish.cvm.init.ModTileEntities;
-import net.minecraft.tileentity.TileEntityType;
+import net.minecraft.block.entity.BlockEntityType;
 
 /**
  * Author: MrCrayfish
  */
-public class FuelDrumTileEntity extends TileFluidHandlerSynced
+public class FuelDrumBlockEntity extends TileFluidHandlerSynced
 {
-    public FuelDrumTileEntity()
+    public FuelDrumBlockEntity()
     {
         super(ModTileEntities.FUEL_DRUM.get(), ModBlocks.FUEL_DRUM.get().getCapacity());
     }
 
-    public FuelDrumTileEntity(TileEntityType<?> tileEntityType, int capacity)
+    public FuelDrumBlockEntity(BlockEntityType<?> blockEntityType, int capacity)
     {
-        super(tileEntityType, capacity);
+        super(blockEntityType, capacity);
     }
 
     public boolean hasFluid()

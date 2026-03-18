@@ -3,8 +3,8 @@ package com.mrcrayfish.cvm.block;
 import com.mrcrayfish.cvm.common.FluidNetworkHandler;
 import com.mrcrayfish.cvm.init.ModBlocks;
 import com.mrcrayfish.cvm.item.WrenchItem;
-import com.mrcrayfish.cvm.tileentity.PipeTileEntity;
-import com.mrcrayfish.cvm.tileentity.PumpTileEntity;
+import com.mrcrayfish.cvm.block.entity.PipeBlockEntity;
+import com.mrcrayfish.cvm.block.entity.PumpBlockEntity;
 import com.mrcrayfish.cvm.util.VoxelShapeHelper;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
@@ -19,7 +19,7 @@ import net.minecraft.state.BooleanProperty;
 import net.minecraft.state.StateContainer;
 import net.minecraft.state.properties.AttachFace;
 import net.minecraft.state.properties.BlockStateProperties;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.ActionResultType;
 import net.minecraft.util.Direction;
 import net.minecraft.util.Hand;
@@ -74,10 +74,10 @@ public class FluidPipeBlock extends ObjectBlock
     }
 
     @Nullable
-    public static PipeTileEntity getPipeTileEntity(IBlockReader world, BlockPos pos)
+    public static PipeBlockEntity getPipeBlockEntity(IBlockReader world, BlockPos pos)
     {
-        TileEntity tileEntity = world.getBlockEntity(pos);
-        return tileEntity instanceof PipeTileEntity ? (PipeTileEntity) tileEntity : null;
+        BlockEntity blockEntity = world.getBlockEntity(pos);
+        return blockEntity instanceof PipeBlockEntity ? (PipeBlockEntity) blockEntity : null;
     }
 
     @Override
@@ -110,7 +110,7 @@ public class FluidPipeBlock extends ObjectBlock
     @Override
     public ActionResultType use(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockRayTraceResult result)
     {
-        PipeTileEntity pipe = getPipeTileEntity(world, pos);
+        PipeBlockEntity pipe = getPipeBlockEntity(world, pos);
         Pair<AxisAlignedBB, Direction> hit = this.getConnectionBox(world, pos, state, player, hand, result.getDirection(), result.getLocation(), pipe);
         if(pipe != null && hit != null)
         {
@@ -124,7 +124,7 @@ public class FluidPipeBlock extends ObjectBlock
 
             // Also changes the state of the adjacent connection
             BlockPos relativePos = pos.relative(direction);
-            PipeTileEntity adjacentPipe = getPipeTileEntity(world, relativePos);
+            PipeBlockEntity adjacentPipe = getPipeBlockEntity(world, relativePos);
             if(adjacentPipe != null)
             {
                 Direction opposite = direction.getOpposite();
@@ -145,7 +145,7 @@ public class FluidPipeBlock extends ObjectBlock
     }
 
     @Nullable
-    protected Pair<AxisAlignedBB, Direction> getConnectionBox(World world, BlockPos pos, BlockState state, PlayerEntity player, Hand hand, Direction facing, Vector3d hitVec, @Nullable PipeTileEntity pipe)
+    protected Pair<AxisAlignedBB, Direction> getConnectionBox(World world, BlockPos pos, BlockState state, PlayerEntity player, Hand hand, Direction facing, Vector3d hitVec, @Nullable PipeBlockEntity pipe)
     {
         Vector3d localHitVec = hitVec.add(-pos.getX(), -pos.getY(), -pos.getZ());
         if(pipe == null || !(player.getItemInHand(hand).getItem() instanceof WrenchItem))
@@ -169,8 +169,8 @@ public class FluidPipeBlock extends ObjectBlock
 
                     if(adjacentBlock != ModBlocks.FLUID_PIPE.get() && adjacentBlock != ModBlocks.FLUID_PUMP.get())
                     {
-                        TileEntity adjacentTileEntity = world.getBlockEntity(adjacentPos);
-                        if(adjacentTileEntity == null || !adjacentTileEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, facing.getOpposite()).isPresent())
+                        BlockEntity adjacentBlockEntity = world.getBlockEntity(adjacentPos);
+                        if(adjacentBlockEntity == null || !adjacentBlockEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, facing.getOpposite()).isPresent())
                         {
                             return null;
                         }
@@ -192,19 +192,19 @@ public class FluidPipeBlock extends ObjectBlock
         if(state.getBlock() == newState.getBlock())
             return;
 
-        PipeTileEntity tileEntity = this.createTileEntity(state, world);
-        if(tileEntity != null)
+        PipeBlockEntity blockEntity = this.createBlockEntity(state, world);
+        if(blockEntity != null)
         {
             for(Direction direction : Direction.values())
             {
-                TileEntity relativeTileEntity = world.getBlockEntity(pos.relative(direction));
-                if(relativeTileEntity instanceof PipeTileEntity)
+                BlockEntity relativeBlockEntity = world.getBlockEntity(pos.relative(direction));
+                if(relativeBlockEntity instanceof PipeBlockEntity)
                 {
-                    tileEntity.getDisabledConnections()[direction.get3DDataValue()] = ((PipeTileEntity) relativeTileEntity).isConnectionDisabled(direction.getOpposite());
+                    blockEntity.getDisabledConnections()[direction.get3DDataValue()] = ((PipeBlockEntity) relativeBlockEntity).isConnectionDisabled(direction.getOpposite());
                 }
             }
-            world.setBlockEntity(pos, tileEntity);
-            FluidNetworkHandler.instance().addPipeForUpdate(tileEntity);
+            world.setBlockEntity(pos, blockEntity);
+            FluidNetworkHandler.instance().addPipeForUpdate(blockEntity);
         }
     }
 
@@ -252,16 +252,16 @@ public class FluidPipeBlock extends ObjectBlock
 
     protected void invalidatePipeNetwork(World world, BlockPos pos)
     {
-        TileEntity tileEntity = world.getBlockEntity(pos);
-        if(tileEntity instanceof PipeTileEntity)
+        BlockEntity blockEntity = world.getBlockEntity(pos);
+        if(blockEntity instanceof PipeBlockEntity)
         {
-            Set<BlockPos> pumps = ((PipeTileEntity) tileEntity).getPumps();
+            Set<BlockPos> pumps = ((PipeBlockEntity) blockEntity).getPumps();
             pumps.forEach(pumpPos ->
             {
-                TileEntity te = world.getBlockEntity(pumpPos);
-                if(te instanceof PumpTileEntity)
+                BlockEntity te = world.getBlockEntity(pumpPos);
+                if(te instanceof PumpBlockEntity)
                 {
-                    ((PumpTileEntity) te).invalidatePipeNetwork();
+                    ((PumpBlockEntity) te).invalidatePipeNetwork();
                 }
             });
         }
@@ -294,13 +294,13 @@ public class FluidPipeBlock extends ObjectBlock
             for(Direction direction : Direction.values())
             {
                 BlockPos relativePos = pos.relative(direction);
-                TileEntity relativeTileEntity = world.getBlockEntity(relativePos);
-                if(relativeTileEntity instanceof PipeTileEntity)
+                BlockEntity relativeBlockEntity = world.getBlockEntity(relativePos);
+                if(relativeBlockEntity instanceof PipeBlockEntity)
                 {
-                    PipeTileEntity pipeTileEntity = (PipeTileEntity) relativeTileEntity;
-                    if(!pipeTileEntity.getDisabledConnections()[direction.getOpposite().get3DDataValue()])
+                    PipeBlockEntity pipeBlockEntity = (PipeBlockEntity) relativeBlockEntity;
+                    if(!pipeBlockEntity.getDisabledConnections()[direction.getOpposite().get3DDataValue()])
                     {
-                        BlockState relativeState = pipeTileEntity.getBlockState();
+                        BlockState relativeState = pipeBlockEntity.getBlockState();
                         if(!relativeState.getValue(DISABLED))
                         {
                             if(relativeState.getBlock() instanceof FluidPumpBlock)
@@ -338,8 +338,8 @@ public class FluidPipeBlock extends ObjectBlock
     protected boolean canPipeConnectTo(BlockState state, IWorld world, BlockPos pos, Direction direction)
     {
         BlockPos relativePos = pos.relative(direction);
-        TileEntity adjacentTileEntity = world.getBlockEntity(relativePos);
-        if(adjacentTileEntity instanceof PipeTileEntity)
+        BlockEntity adjacentBlockEntity = world.getBlockEntity(relativePos);
+        if(adjacentBlockEntity instanceof PipeBlockEntity)
         {
             BlockState relativeState = world.getBlockState(relativePos);
             if(relativeState.getBlock() instanceof FluidPumpBlock)
@@ -349,9 +349,9 @@ public class FluidPipeBlock extends ObjectBlock
                     return false;
                 }
             }
-            return !((PipeTileEntity) adjacentTileEntity).isConnectionDisabled(direction.getOpposite());
+            return !((PipeBlockEntity) adjacentBlockEntity).isConnectionDisabled(direction.getOpposite());
         }
-        else if(adjacentTileEntity != null && adjacentTileEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, direction.getOpposite()).isPresent())
+        else if(adjacentBlockEntity != null && adjacentBlockEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, direction.getOpposite()).isPresent())
         {
             return true;
         }
@@ -390,20 +390,20 @@ public class FluidPipeBlock extends ObjectBlock
     }
 
     @Override
-    public boolean hasTileEntity(BlockState state)
+    public boolean hasBlockEntity(BlockState state)
     {
         return true;
     }
 
     @Override
-    public PipeTileEntity createTileEntity(BlockState state, IBlockReader world)
+    public PipeBlockEntity createBlockEntity(BlockState state, IBlockReader world)
     {
-        return new PipeTileEntity();
+        return new PipeBlockEntity();
     }
 
     protected boolean[] getDisabledConnections(IBlockReader reader, BlockPos pos)
     {
-        PipeTileEntity tileEntity = getPipeTileEntity(reader, pos);
-        return tileEntity != null ? tileEntity.getDisabledConnections() : new boolean[Direction.values().length];
+        PipeBlockEntity blockEntity = getPipeBlockEntity(reader, pos);
+        return blockEntity != null ? blockEntity.getDisabledConnections() : new boolean[Direction.values().length];
     }
 }

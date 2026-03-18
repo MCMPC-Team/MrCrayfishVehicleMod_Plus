@@ -1,10 +1,10 @@
-package com.mrcrayfish.cvm.tileentity;
+package com.mrcrayfish.cvm.block.entity;
 
 import com.mrcrayfish.cvm.init.ModTileEntities;
-import com.mrcrayfish.cvm.util.TileEntityUtil;
+import com.mrcrayfish.cvm.util.BlockEntityUtil;
 import net.minecraft.block.BlockState;
 import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.tileentity.TileEntityType;
+import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.util.Direction;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.common.util.Constants;
@@ -15,19 +15,19 @@ import java.util.Set;
 /**
  * Author: MrCrayfish
  */
-public class PipeTileEntity extends TileEntitySynced
+public class PipeBlockEntity extends BlockEntitySynced
 {
     protected Set<BlockPos> pumps = new HashSet<>();
     protected boolean[] disabledConnections = new boolean[Direction.values().length];
 
-    public PipeTileEntity()
+    public PipeBlockEntity()
     {
         super(ModTileEntities.FLUID_PIPE.get());
     }
 
-    public PipeTileEntity(TileEntityType<?> tileEntityType)
+    public PipeBlockEntity(BlockEntityType<?> blockEntityType)
     {
-        super(tileEntityType);
+        super(blockEntityType);
     }
 
     public void addPump(BlockPos pos)
@@ -67,7 +67,7 @@ public class PipeTileEntity extends TileEntitySynced
         {
             CompoundNBT compound = new CompoundNBT();
             this.writeConnections(compound);
-            TileEntityUtil.sendUpdatePacket(this, super.save(compound));
+            BlockEntityUtil.sendUpdatePacket(this, super.save(compound));
         }
     }
 

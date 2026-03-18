@@ -1,4 +1,4 @@
-package com.mrcrayfish.cvm.tileentity;
+package com.mrcrayfish.cvm.block.entity;
 
 import com.mrcrayfish.cvm.Config;
 import com.mrcrayfish.cvm.init.ModTileEntities;
@@ -6,9 +6,9 @@ import com.mrcrayfish.cvm.init.ModTileEntities;
 /**
  * Author: MrCrayfish
  */
-public class GasPumpTankTileEntity extends TileFluidHandlerSynced
+public class GasPumpTankBlockEntity extends TileFluidHandlerSynced
 {
-    public GasPumpTankTileEntity()
+    public GasPumpTankBlockEntity()
     {
         super(ModTileEntities.GAS_PUMP_TANK.get(), Config.SERVER.gasPumpCapacity.get());
     }

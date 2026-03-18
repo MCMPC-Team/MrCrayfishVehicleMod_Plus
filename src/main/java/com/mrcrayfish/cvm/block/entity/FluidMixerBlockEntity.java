@@ -1,4 +1,4 @@
-package com.mrcrayfish.cvm.tileentity;
+package com.mrcrayfish.cvm.block.entity;
 
 import com.mrcrayfish.cvm.Config;
 import com.mrcrayfish.cvm.block.FluidMixerBlock;
@@ -21,7 +21,7 @@ import net.minecraft.inventory.container.Container;
 import net.minecraft.inventory.container.INamedContainerProvider;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.tileentity.ITickableTileEntity;
+import net.minecraft.block.entity.ITickableBlockEntity;
 import net.minecraft.util.Direction;
 import net.minecraft.util.IIntArray;
 import net.minecraft.util.NonNullList;
@@ -49,7 +49,7 @@ import java.util.stream.Collectors;
 /**
  * Author: MrCrayfish
  */
-public class FluidMixerTileEntity extends TileEntitySynced implements IInventory, ITickableTileEntity, INamedContainerProvider, IFluidTankWriter
+public class FluidMixerBlockEntity extends BlockEntitySynced implements IInventory, ITickableBlockEntity, INamedContainerProvider, IFluidTankWriter
 {
     private NonNullList<ItemStack> inventory = NonNullList.withSize(7, ItemStack.EMPTY);
 
@@ -145,7 +145,7 @@ public class FluidMixerTileEntity extends TileEntitySynced implements IInventory
         }
     };
 
-    public FluidMixerTileEntity()
+    public FluidMixerBlockEntity()
     {
         super(ModTileEntities.FLUID_MIXER.get());
     }

@@ -2,7 +2,7 @@ package com.mrcrayfish.cvm.block;
 
 import com.mrcrayfish.cvm.Config;
 import com.mrcrayfish.cvm.init.ModBlocks;
-import com.mrcrayfish.cvm.tileentity.FuelDrumTileEntity;
+import com.mrcrayfish.cvm.block.entity.FuelDrumBlockEntity;
 import com.mrcrayfish.cvm.util.RenderUtil;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
@@ -19,7 +19,7 @@ import net.minecraft.state.BooleanProperty;
 import net.minecraft.state.EnumProperty;
 import net.minecraft.state.StateContainer;
 import net.minecraft.state.properties.BlockStateProperties;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.ActionResultType;
 import net.minecraft.util.Direction;
 import net.minecraft.util.Hand;
@@ -152,7 +152,7 @@ public class FuelDrumBlock extends Block
     }
 
     @Override
-    public boolean hasTileEntity(BlockState state)
+    public boolean hasBlockEntity(BlockState state)
     {
         return true;
     }
@@ -164,8 +164,8 @@ public class FuelDrumBlock extends Block
 
     @Nullable
     @Override
-    public TileEntity createTileEntity(BlockState state, IBlockReader world)
+    public BlockEntity createBlockEntity(BlockState state, IBlockReader world)
     {
-        return new FuelDrumTileEntity();
+        return new FuelDrumBlockEntity();
     }
 }

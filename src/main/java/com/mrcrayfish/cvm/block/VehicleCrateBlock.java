@@ -3,7 +3,7 @@ package com.mrcrayfish.cvm.block;
 import com.google.common.base.Strings;
 import com.mrcrayfish.cvm.init.ModBlocks;
 import com.mrcrayfish.cvm.init.ModItems;
-import com.mrcrayfish.cvm.tileentity.VehicleCrateTileEntity;
+import com.mrcrayfish.cvm.block.entity.VehicleCrateBlockEntity;
 import com.mrcrayfish.cvm.util.RenderUtil;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.BlockRenderType;
@@ -23,7 +23,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.particles.BlockParticleData;
 import net.minecraft.particles.ParticleTypes;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.ActionResultType;
 import net.minecraft.util.Direction;
 import net.minecraft.util.Hand;
@@ -87,8 +87,8 @@ public class VehicleCrateBlock extends RotatedObjectBlock
     @Override
     public VoxelShape getShape(BlockState state, IBlockReader worldIn, BlockPos pos, ISelectionContext context)
     {
-        TileEntity te = worldIn.getBlockEntity(pos);
-        if(te instanceof VehicleCrateTileEntity && ((VehicleCrateTileEntity)te).isOpened())
+        BlockEntity te = worldIn.getBlockEntity(pos);
+        if(te instanceof VehicleCrateBlockEntity && ((VehicleCrateBlockEntity)te).isOpened())
             return PANEL;
         return VoxelShapes.block();
     }
@@ -142,8 +142,8 @@ public class VehicleCrateBlock extends RotatedObjectBlock
 
     private void openCrate(World world, BlockPos pos, BlockState state, LivingEntity placer)
     {
-        TileEntity tileEntity = world.getBlockEntity(pos);
-        if(tileEntity instanceof VehicleCrateTileEntity && this.canOpen(world, pos))
+        BlockEntity blockEntity = world.getBlockEntity(pos);
+        if(blockEntity instanceof VehicleCrateBlockEntity && this.canOpen(world, pos))
         {
             if(world.isClientSide)
             {
@@ -151,7 +151,7 @@ public class VehicleCrateBlock extends RotatedObjectBlock
             }
             else
             {
-                ((VehicleCrateTileEntity) tileEntity).open(placer.getUUID());
+                ((VehicleCrateBlockEntity) blockEntity).open(placer.getUUID());
             }
         }
     }
@@ -174,16 +174,16 @@ public class VehicleCrateBlock extends RotatedObjectBlock
     }
 
     @Override
-    public boolean hasTileEntity(BlockState state)
+    public boolean hasBlockEntity(BlockState state)
     {
         return true;
     }
 
     @Nullable
     @Override
-    public TileEntity createTileEntity(BlockState state, IBlockReader world)
+    public BlockEntity createBlockEntity(BlockState state, IBlockReader world)
     {
-        return new VehicleCrateTileEntity();
+        return new VehicleCrateBlockEntity();
     }
 
     @Override

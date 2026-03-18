@@ -2,7 +2,7 @@ package com.mrcrayfish.cvm.crafting;
 
 import com.google.common.collect.ImmutableList;
 import com.mrcrayfish.cvm.init.ModRecipeSerializers;
-import com.mrcrayfish.cvm.tileentity.WorkstationTileEntity;
+import com.mrcrayfish.cvm.block.entity.WorkstationBlockEntity;
 import com.mrcrayfish.cvm.util.InventoryUtil;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.player.PlayerEntity;
@@ -16,7 +16,7 @@ import net.minecraft.world.World;
 /**
  * Author: MrCrayfish
  */
-public class WorkstationRecipe implements IRecipe<WorkstationTileEntity>
+public class WorkstationRecipe implements IRecipe<WorkstationBlockEntity>
 {
     private ResourceLocation id;
     private EntityType<?> vehicle;
@@ -40,13 +40,13 @@ public class WorkstationRecipe implements IRecipe<WorkstationTileEntity>
     }
 
     @Override
-    public boolean matches(WorkstationTileEntity inv, World worldIn)
+    public boolean matches(WorkstationBlockEntity inv, World worldIn)
     {
         return false;
     }
 
     @Override
-    public ItemStack assemble(WorkstationTileEntity inv)
+    public ItemStack assemble(WorkstationBlockEntity inv)
     {
         return ItemStack.EMPTY;
     }

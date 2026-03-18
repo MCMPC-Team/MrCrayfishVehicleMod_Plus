@@ -1,4 +1,4 @@
-package com.mrcrayfish.cvm.tileentity;
+package com.mrcrayfish.cvm.block.entity;
 
 import com.mrcrayfish.cvm.init.ModBlocks;
 import com.mrcrayfish.cvm.init.ModTileEntities;
@@ -6,9 +6,9 @@ import com.mrcrayfish.cvm.init.ModTileEntities;
 /**
  * Author: MrCrayfish
  */
-public class IndustrialFuelDrumTileEntity extends FuelDrumTileEntity
+public class IndustrialFuelDrumBlockEntity extends FuelDrumBlockEntity
 {
-    public IndustrialFuelDrumTileEntity()
+    public IndustrialFuelDrumBlockEntity()
     {
         super(ModTileEntities.INDUSTRIAL_FUEL_DRUM.get(), ModBlocks.INDUSTRIAL_FUEL_DRUM.get().getCapacity());
     }

@@ -1,6 +1,6 @@
 package com.mrcrayfish.cvm.block;
 
-import com.mrcrayfish.cvm.tileentity.WorkstationTileEntity;
+import com.mrcrayfish.cvm.block.entity.WorkstationBlockEntity;
 import com.mrcrayfish.cvm.util.VoxelShapeHelper;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
@@ -9,7 +9,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.inventory.container.INamedContainerProvider;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.ActionResultType;
 import net.minecraft.util.Hand;
 import net.minecraft.util.Util;
@@ -56,10 +56,10 @@ public class WorkstationBlock extends RotatedObjectBlock
     {
         if(!world.isClientSide)
         {
-            TileEntity tileEntity = world.getBlockEntity(pos);
-            if(tileEntity instanceof INamedContainerProvider)
+            BlockEntity blockEntity = world.getBlockEntity(pos);
+            if(blockEntity instanceof INamedContainerProvider)
             {
-                NetworkHooks.openGui((ServerPlayerEntity) playerEntity, (INamedContainerProvider) tileEntity, pos);
+                NetworkHooks.openGui((ServerPlayerEntity) playerEntity, (INamedContainerProvider) blockEntity, pos);
                 return ActionResultType.SUCCESS;
             }
         }
@@ -67,15 +67,15 @@ public class WorkstationBlock extends RotatedObjectBlock
     }
 
     @Override
-    public boolean hasTileEntity(BlockState state)
+    public boolean hasBlockEntity(BlockState state)
     {
         return true;
     }
 
     @Nullable
     @Override
-    public TileEntity createTileEntity(BlockState state, IBlockReader world)
+    public BlockEntity createBlockEntity(BlockState state, IBlockReader world)
     {
-        return new WorkstationTileEntity();
+        return new WorkstationBlockEntity();
     }
 }

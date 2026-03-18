@@ -1,4 +1,4 @@
-package com.mrcrayfish.cvm.tileentity;
+package com.mrcrayfish.cvm.block.entity;
 
 import com.mrcrayfish.cvm.block.VehicleCrateBlock;
 import com.mrcrayfish.cvm.client.VehicleHelper;
@@ -21,7 +21,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.particles.ParticleTypes;
-import net.minecraft.tileentity.ITickableTileEntity;
+import net.minecraft.block.entity.ITickableBlockEntity;
 import net.minecraft.util.Direction;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvents;
@@ -38,7 +38,7 @@ import java.util.UUID;
 /**
  * Author: MrCrayfish
  */
-public class VehicleCrateTileEntity extends TileEntitySynced implements ITickableTileEntity
+public class VehicleCrateBlockEntity extends BlockEntitySynced implements ITickableBlockEntity
 {
     private static final Random RAND = new Random();
 
@@ -53,7 +53,7 @@ public class VehicleCrateTileEntity extends TileEntitySynced implements ITickabl
     @OnlyIn(Dist.CLIENT)
     private Entity entity;
 
-    public VehicleCrateTileEntity()
+    public VehicleCrateBlockEntity()
     {
         super(ModTileEntities.VEHICLE_CRATE.get());
     }

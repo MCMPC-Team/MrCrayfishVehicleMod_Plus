@@ -1,8 +1,8 @@
 package com.mrcrayfish.cvm.block;
 
 import com.mrcrayfish.cvm.init.ModSounds;
-import com.mrcrayfish.cvm.tileentity.GasPumpTankTileEntity;
-import com.mrcrayfish.cvm.tileentity.GasPumpTileEntity;
+import com.mrcrayfish.cvm.block.entity.GasPumpTankBlockEntity;
+import com.mrcrayfish.cvm.block.entity.GasPumpBlockEntity;
 import com.mrcrayfish.cvm.util.VoxelShapeHelper;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
@@ -16,7 +16,7 @@ import net.minecraft.loot.LootContext;
 import net.minecraft.loot.LootParameters;
 import net.minecraft.state.BooleanProperty;
 import net.minecraft.state.StateContainer;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.ActionResultType;
 import net.minecraft.util.Direction;
 import net.minecraft.util.Hand;
@@ -89,10 +89,10 @@ public class GasPumpBlock extends RotatedObjectBlock
 
         if(state.getValue(TOP))
         {
-            TileEntity tileEntity = world.getBlockEntity(pos);
-            if(tileEntity instanceof GasPumpTileEntity)
+            BlockEntity blockEntity = world.getBlockEntity(pos);
+            if(blockEntity instanceof GasPumpBlockEntity)
             {
-                GasPumpTileEntity gasPump = (GasPumpTileEntity) tileEntity;
+                GasPumpBlockEntity gasPump = (GasPumpBlockEntity) blockEntity;
                 if(gasPump.getFuelingEntity() != null && gasPump.getFuelingEntity().getId() == playerEntity.getId())
                 {
                     gasPump.setFuelingEntity(null);
@@ -152,10 +152,10 @@ public class GasPumpBlock extends RotatedObjectBlock
             if (origin != null)
             {
                 BlockPos pos = new BlockPos(origin);
-                TileEntity tileEntity = builder.getLevel().getBlockEntity(pos.below());
-                if (tileEntity != null)
+                BlockEntity blockEntity = builder.getLevel().getBlockEntity(pos.below());
+                if (blockEntity != null)
                 {
-                    builder = builder.withParameter(LootParameters.BLOCK_ENTITY, tileEntity);
+                    builder = builder.withParameter(LootParameters.BLOCK_ENTITY, blockEntity);
                 }
             }
         }
@@ -170,19 +170,19 @@ public class GasPumpBlock extends RotatedObjectBlock
     }
 
     @Override
-    public boolean hasTileEntity(BlockState state)
+    public boolean hasBlockEntity(BlockState state)
     {
         return true;
     }
 
     @Nullable
     @Override
-    public TileEntity createTileEntity(BlockState state, IBlockReader world)
+    public BlockEntity createBlockEntity(BlockState state, IBlockReader world)
     {
         if (state.getValue(TOP))
         {
-            return new GasPumpTileEntity();
+            return new GasPumpBlockEntity();
         }
-        return new GasPumpTankTileEntity();
+        return new GasPumpTankBlockEntity();
     }
 }

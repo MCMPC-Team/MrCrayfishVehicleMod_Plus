@@ -1,4 +1,4 @@
-package com.mrcrayfish.cvm.tileentity;
+package com.mrcrayfish.cvm.block.entity;
 
 import com.mrcrayfish.cvm.block.JackBlock;
 import com.mrcrayfish.cvm.entity.EntityJack;
@@ -10,7 +10,7 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.material.PushReaction;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.MoverType;
-import net.minecraft.tileentity.ITickableTileEntity;
+import net.minecraft.block.entity.ITickableBlockEntity;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.vector.Vector3d;
@@ -24,7 +24,7 @@ import java.util.List;
 /**
  * Author: MrCrayfish
  */
-public class JackTileEntity extends TileEntitySynced implements ITickableTileEntity
+public class JackBlockEntity extends BlockEntitySynced implements ITickableBlockEntity
 {
     public static final int MAX_LIFT_PROGRESS = 20;
 
@@ -34,7 +34,7 @@ public class JackTileEntity extends TileEntitySynced implements ITickableTileEnt
     public int prevLiftProgress;
     public int liftProgress;
 
-    public JackTileEntity()
+    public JackBlockEntity()
     {
         super(ModTileEntities.JACK.get());
     }

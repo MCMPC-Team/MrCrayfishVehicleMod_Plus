@@ -2,8 +2,8 @@ package com.mrcrayfish.cvm.util;
 
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.network.play.server.SUpdateTileEntityPacket;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.network.play.server.SUpdateBlockEntityPacket;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
@@ -14,31 +14,31 @@ import java.util.stream.Stream;
 /**
  * Author: MrCrayfish
  */
-public class TileEntityUtil
+public class BlockEntityUtil
 {
     /**
      * Sends an update packet to clients tracking a tile entity.
      *
-     * @param tileEntity the tile entity to update
+     * @param blockEntity the tile entity to update
      */
-    public static void sendUpdatePacket(TileEntity tileEntity)
+    public static void sendUpdatePacket(BlockEntity blockEntity)
     {
-        SUpdateTileEntityPacket packet = tileEntity.getUpdatePacket();
+        SUpdateBlockEntityPacket packet = blockEntity.getUpdatePacket();
         if(packet != null)
         {
-            sendUpdatePacket(tileEntity.getLevel(), tileEntity.getBlockPos(), packet);
+            sendUpdatePacket(blockEntity.getLevel(), blockEntity.getBlockPos(), packet);
         }
     }
 
     /**
      * Sends an update packet to clients tracking a tile entity with a specific CompoundNBT
      *
-     * @param tileEntity the tile entity to update
+     * @param blockEntity the tile entity to update
      */
-    public static void sendUpdatePacket(TileEntity tileEntity, CompoundNBT compound)
+    public static void sendUpdatePacket(BlockEntity blockEntity, CompoundNBT compound)
     {
-        SUpdateTileEntityPacket packet = new SUpdateTileEntityPacket(tileEntity.getBlockPos(), 0, compound);
-        sendUpdatePacket(tileEntity.getLevel(), tileEntity.getBlockPos(), packet);
+        SUpdateBlockEntityPacket packet = new SUpdateBlockEntityPacket(blockEntity.getBlockPos(), 0, compound);
+        sendUpdatePacket(blockEntity.getLevel(), blockEntity.getBlockPos(), packet);
     }
 
     /**
@@ -46,12 +46,12 @@ public class TileEntityUtil
      * when you only want to update a tile entity for a single player rather than everyone who is
      * tracking the tile entity.
      *
-     * @param tileEntity the tile entity to update
+     * @param blockEntity the tile entity to update
      * @param player the player to send the update to
      */
-    public static void sendUpdatePacket(TileEntity tileEntity, ServerPlayerEntity player)
+    public static void sendUpdatePacket(BlockEntity blockEntity, ServerPlayerEntity player)
     {
-        sendUpdatePacket(tileEntity, tileEntity.getUpdateTag(), player);
+        sendUpdatePacket(blockEntity, blockEntity.getUpdateTag(), player);
     }
 
     /**
@@ -59,17 +59,17 @@ public class TileEntityUtil
      * reduce overhead on the network when you only want to update a tile entity for a single player
      * rather than everyone who is tracking the tile entity.
      *
-     * @param tileEntity the tile entity to update
+     * @param blockEntity the tile entity to update
      * @param compound the update tag to send
      * @param player the player to send the update to
      */
-    public static void sendUpdatePacket(TileEntity tileEntity, CompoundNBT compound, ServerPlayerEntity player)
+    public static void sendUpdatePacket(BlockEntity blockEntity, CompoundNBT compound, ServerPlayerEntity player)
     {
-        SUpdateTileEntityPacket packet = new SUpdateTileEntityPacket(tileEntity.getBlockPos(), 0, compound);
+        SUpdateBlockEntityPacket packet = new SUpdateBlockEntityPacket(blockEntity.getBlockPos(), 0, compound);
         player.connection.send(packet);
     }
 
-    private static void sendUpdatePacket(World world, BlockPos pos, SUpdateTileEntityPacket packet)
+    private static void sendUpdatePacket(World world, BlockPos pos, SUpdateBlockEntityPacket packet)
     {
         if(world instanceof ServerWorld)
         {

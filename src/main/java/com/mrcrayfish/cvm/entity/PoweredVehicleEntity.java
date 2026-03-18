@@ -21,8 +21,8 @@ import com.mrcrayfish.cvm.network.message.MessageHandbrake;
 import com.mrcrayfish.cvm.network.message.MessageHorn;
 import com.mrcrayfish.cvm.network.message.MessageThrottle;
 import com.mrcrayfish.cvm.network.message.MessageTurnAngle;
-import com.mrcrayfish.cvm.tileentity.GasPumpTankTileEntity;
-import com.mrcrayfish.cvm.tileentity.GasPumpTileEntity;
+import com.mrcrayfish.cvm.block.entity.GasPumpTankBlockEntity;
+import com.mrcrayfish.cvm.block.entity.GasPumpBlockEntity;
 import com.mrcrayfish.cvm.util.CommonUtils;
 import com.mrcrayfish.cvm.util.InventoryUtil;
 import net.minecraft.block.BlockState;
@@ -47,7 +47,7 @@ import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.particles.ParticleTypes;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.ActionResultType;
 import net.minecraft.util.Hand;
 import net.minecraft.util.ResourceLocation;
@@ -190,15 +190,15 @@ public abstract class PoweredVehicleEntity extends VehicleEntity implements IInv
         if(SyncedPlayerData.instance().get(player, ModDataKeys.GAS_PUMP).isPresent())
         {
             BlockPos pos = SyncedPlayerData.instance().get(player, ModDataKeys.GAS_PUMP).get();
-            TileEntity tileEntity = this.level.getBlockEntity(pos);
-            if(!(tileEntity instanceof GasPumpTileEntity))
+            BlockEntity blockEntity = this.level.getBlockEntity(pos);
+            if(!(blockEntity instanceof GasPumpBlockEntity))
                 return;
 
-            tileEntity = this.level.getBlockEntity(pos.below());
-            if(!(tileEntity instanceof GasPumpTankTileEntity))
+            blockEntity = this.level.getBlockEntity(pos.below());
+            if(!(blockEntity instanceof GasPumpTankBlockEntity))
                 return;
 
-            GasPumpTankTileEntity gasPumpTank = (GasPumpTankTileEntity) tileEntity;
+            GasPumpTankBlockEntity gasPumpTank = (GasPumpTankBlockEntity) blockEntity;
             FluidTank tank = gasPumpTank.getFluidTank();
             FluidStack stack = tank.getFluid();
             if(stack.isEmpty() || !Config.SERVER.validFuels.get().contains(stack.getFluid().getRegistryName().toString()))

@@ -1,17 +1,17 @@
-package com.mrcrayfish.cvm.tileentity;
+package com.mrcrayfish.cvm.block.entity;
 
 import com.mrcrayfish.obfuscate.common.data.SyncedPlayerData;
 import com.mrcrayfish.cvm.Config;
 import com.mrcrayfish.cvm.client.util.HermiteInterpolator;
 import com.mrcrayfish.cvm.init.ModDataKeys;
 import com.mrcrayfish.cvm.init.ModTileEntities;
-import com.mrcrayfish.cvm.util.TileEntityUtil;
+import com.mrcrayfish.cvm.util.BlockEntityUtil;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.tileentity.ITickableTileEntity;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.ITickableBlockEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.math.AxisAlignedBB;
@@ -26,7 +26,7 @@ import java.util.Optional;
 /**
  * Author: MrCrayfish
  */
-public class GasPumpTileEntity extends TileEntitySynced implements ITickableTileEntity
+public class GasPumpBlockEntity extends BlockEntitySynced implements ITickableBlockEntity
 {
     private int fuelingEntityId;
     private PlayerEntity fuelingEntity;
@@ -34,7 +34,7 @@ public class GasPumpTileEntity extends TileEntitySynced implements ITickableTile
     private HermiteInterpolator cachedSpline;
     private boolean recentlyUsed;
 
-    public GasPumpTileEntity()
+    public GasPumpBlockEntity()
     {
         super(ModTileEntities.GAS_PUMP.get());
     }
@@ -62,10 +62,10 @@ public class GasPumpTileEntity extends TileEntitySynced implements ITickableTile
     @Nullable
     public FluidTank getTank()
     {
-        TileEntity tileEntity = this.level.getBlockEntity(this.worldPosition.below());
-        if(tileEntity instanceof GasPumpTankTileEntity)
+        BlockEntity blockEntity = this.level.getBlockEntity(this.worldPosition.below());
+        if(blockEntity instanceof GasPumpTankBlockEntity)
         {
-            return ((GasPumpTankTileEntity) tileEntity).getFluidTank();
+            return ((GasPumpTankBlockEntity) blockEntity).getFluidTank();
         }
         return null;
     }
@@ -155,7 +155,7 @@ public class GasPumpTileEntity extends TileEntitySynced implements ITickableTile
     {
         CompoundNBT compound = new CompoundNBT();
         compound.putInt("FuelingEntity", this.fuelingEntityId);
-        TileEntityUtil.sendUpdatePacket(this, super.save(compound));
+        BlockEntityUtil.sendUpdatePacket(this, super.save(compound));
     }
 
     @Override

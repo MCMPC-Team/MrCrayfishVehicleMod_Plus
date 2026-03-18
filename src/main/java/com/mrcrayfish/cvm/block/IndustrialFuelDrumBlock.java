@@ -1,9 +1,9 @@
 package com.mrcrayfish.cvm.block;
 
 import com.mrcrayfish.cvm.Config;
-import com.mrcrayfish.cvm.tileentity.IndustrialFuelDrumTileEntity;
+import com.mrcrayfish.cvm.block.entity.IndustrialFuelDrumBlockEntity;
 import net.minecraft.block.BlockState;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.world.IBlockReader;
 
 import javax.annotation.Nullable;
@@ -21,8 +21,8 @@ public class IndustrialFuelDrumBlock extends FuelDrumBlock
 
     @Nullable
     @Override
-    public TileEntity createTileEntity(BlockState state, IBlockReader world)
+    public BlockEntity createBlockEntity(BlockState state, IBlockReader world)
     {
-        return new IndustrialFuelDrumTileEntity();
+        return new IndustrialFuelDrumBlockEntity();
     }
 }

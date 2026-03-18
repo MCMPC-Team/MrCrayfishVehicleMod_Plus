@@ -1,4 +1,4 @@
-package com.mrcrayfish.cvm.tileentity;
+package com.mrcrayfish.cvm.block.entity;
 
 import com.mrcrayfish.cvm.init.ModTileEntities;
 import com.mrcrayfish.cvm.inventory.IStorageBlock;
@@ -20,11 +20,11 @@ import javax.annotation.Nullable;
 /**
  * Author: MrCrayfish
  */
-public class WorkstationTileEntity extends TileEntitySynced implements IStorageBlock
+public class WorkstationBlockEntity extends BlockEntitySynced implements IStorageBlock
 {
     private NonNullList<ItemStack> inventory = NonNullList.withSize(3, ItemStack.EMPTY);
 
-    public WorkstationTileEntity()
+    public WorkstationBlockEntity()
     {
         super(ModTileEntities.WORKSTATION.get());
     }

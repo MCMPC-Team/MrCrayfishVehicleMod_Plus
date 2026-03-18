@@ -1,12 +1,12 @@
 package com.mrcrayfish.cvm.entity;
 
-import com.mrcrayfish.cvm.tileentity.JackTileEntity;
+import com.mrcrayfish.cvm.block.entity.JackBlockEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.network.IPacket;
 import net.minecraft.network.PacketBuffer;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.world.World;
@@ -77,11 +77,11 @@ public class EntityJack extends Entity implements IEntityAdditionalSpawnData
             this.liftProgress--;
         }
 
-        TileEntity tileEntity = this.level.getBlockEntity(new BlockPos(this.initialX, this.initialY, this.initialZ));
-        if(tileEntity instanceof JackTileEntity)
+        BlockEntity blockEntity = this.level.getBlockEntity(new BlockPos(this.initialX, this.initialY, this.initialZ));
+        if(blockEntity instanceof JackBlockEntity)
         {
-            JackTileEntity jackTileEntity = (JackTileEntity) tileEntity;
-            this.setPos(this.initialX, this.initialY + 0.5 * (jackTileEntity.liftProgress / (double) JackTileEntity.MAX_LIFT_PROGRESS), this.initialZ);
+            JackBlockEntity jackBlockEntity = (JackBlockEntity) blockEntity;
+            this.setPos(this.initialX, this.initialY + 0.5 * (jackBlockEntity.liftProgress / (double) JackBlockEntity.MAX_LIFT_PROGRESS), this.initialZ);
         }
     }
 

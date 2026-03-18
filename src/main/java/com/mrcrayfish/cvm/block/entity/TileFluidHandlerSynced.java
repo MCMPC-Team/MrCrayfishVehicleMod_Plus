@@ -1,11 +1,11 @@
-package com.mrcrayfish.cvm.tileentity;
+package com.mrcrayfish.cvm.block.entity;
 
-import com.mrcrayfish.cvm.util.TileEntityUtil;
+import com.mrcrayfish.cvm.util.BlockEntityUtil;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.network.NetworkManager;
-import net.minecraft.network.play.server.SUpdateTileEntityPacket;
-import net.minecraft.tileentity.TileEntityType;
+import net.minecraft.network.play.server.SUpdateBlockEntityPacket;
+import net.minecraft.block.entity.BlockEntityType;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.TileFluidHandler;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
@@ -16,9 +16,9 @@ import java.util.function.Predicate;
 
 public class TileFluidHandlerSynced extends TileFluidHandler
 {
-    public TileFluidHandlerSynced(@Nonnull TileEntityType<?> tileEntityTypeIn, int capacity)
+    public TileFluidHandlerSynced(@Nonnull BlockEntityType<?> blockEntityTypeIn, int capacity)
     {
-        super(tileEntityTypeIn);
+        super(blockEntityTypeIn);
         this.tank = new FluidTank(capacity)
         {
             @Override
@@ -29,9 +29,9 @@ public class TileFluidHandlerSynced extends TileFluidHandler
         };
     }
 
-    public TileFluidHandlerSynced(@Nonnull TileEntityType<?> tileEntityTypeIn, int capacity, Predicate<FluidStack> validator)
+    public TileFluidHandlerSynced(@Nonnull BlockEntityType<?> blockEntityTypeIn, int capacity, Predicate<FluidStack> validator)
     {
-        super(tileEntityTypeIn);
+        super(blockEntityTypeIn);
         this.tank = new FluidTank(capacity, validator)
         {
             @Override
@@ -48,7 +48,7 @@ public class TileFluidHandlerSynced extends TileFluidHandler
         {
             CompoundNBT compound = new CompoundNBT();
             super.save(compound);
-            TileEntityUtil.sendUpdatePacket(this, compound);
+            BlockEntityUtil.sendUpdatePacket(this, compound);
         }
     }
 
@@ -58,7 +58,7 @@ public class TileFluidHandlerSynced extends TileFluidHandler
         {
             CompoundNBT compound = new CompoundNBT();
             super.save(compound);
-            TileEntityUtil.sendUpdatePacket(this, compound);
+            BlockEntityUtil.sendUpdatePacket(this, compound);
         }
     }
 
@@ -70,13 +70,13 @@ public class TileFluidHandlerSynced extends TileFluidHandler
 
     @Nullable
     @Override
-    public SUpdateTileEntityPacket getUpdatePacket()
+    public SUpdateBlockEntityPacket getUpdatePacket()
     {
-        return new SUpdateTileEntityPacket(this.worldPosition, 0, this.getUpdateTag());
+        return new SUpdateBlockEntityPacket(this.worldPosition, 0, this.getUpdateTag());
     }
 
     @Override
-    public void onDataPacket(NetworkManager net, SUpdateTileEntityPacket pkt)
+    public void onDataPacket(NetworkManager net, SUpdateBlockEntityPacket pkt)
     {
         this.load(null, pkt.getTag());
     }

@@ -8,12 +8,12 @@ import com.mrcrayfish.cvm.init.ModDataKeys;
 import com.mrcrayfish.cvm.item.JerryCanItem;
 import com.mrcrayfish.cvm.network.PacketHandler;
 import com.mrcrayfish.cvm.network.message.MessageFuelVehicle;
-import com.mrcrayfish.cvm.tileentity.GasPumpTankTileEntity;
-import com.mrcrayfish.cvm.tileentity.GasPumpTileEntity;
+import com.mrcrayfish.cvm.block.entity.GasPumpTankBlockEntity;
+import com.mrcrayfish.cvm.block.entity.GasPumpBlockEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.fluids.FluidStack;
@@ -50,15 +50,15 @@ public interface RayTraceFunction
         gasPump: if(SyncedPlayerData.instance().get(player, ModDataKeys.GAS_PUMP).isPresent() && ControllerHandler.isRightClicking())
         {
             BlockPos pos = SyncedPlayerData.instance().get(player, ModDataKeys.GAS_PUMP).get();
-            TileEntity tileEntity = player.level.getBlockEntity(pos);
-            if(!(tileEntity instanceof GasPumpTileEntity))
+            BlockEntity blockEntity = player.level.getBlockEntity(pos);
+            if(!(blockEntity instanceof GasPumpBlockEntity))
                 break gasPump;
 
-            tileEntity = player.level.getBlockEntity(pos.below());
-            if(!(tileEntity instanceof GasPumpTankTileEntity))
+            blockEntity = player.level.getBlockEntity(pos.below());
+            if(!(blockEntity instanceof GasPumpTankBlockEntity))
                 break gasPump;
 
-            GasPumpTankTileEntity gasPumpTank = (GasPumpTankTileEntity) tileEntity;
+            GasPumpTankBlockEntity gasPumpTank = (GasPumpTankBlockEntity) blockEntity;
             FluidTank tank = gasPumpTank.getFluidTank();
             FluidStack stack = tank.getFluid();
             if(stack.isEmpty() || !Config.SERVER.validFuels.get().contains(stack.getFluid().getRegistryName().toString()))

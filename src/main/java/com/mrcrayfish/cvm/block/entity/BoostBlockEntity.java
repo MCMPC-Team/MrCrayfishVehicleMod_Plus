@@ -1,4 +1,4 @@
-package com.mrcrayfish.cvm.tileentity;
+package com.mrcrayfish.cvm.block.entity;
 
 import com.mrcrayfish.cvm.init.ModTileEntities;
 import net.minecraft.block.BlockState;
@@ -8,16 +8,16 @@ import net.minecraftforge.common.util.Constants;
 /**
  * Author: MrCrayfish
  */
-public class BoostTileEntity extends TileEntitySynced
+public class BoostBlockEntity extends BlockEntitySynced
 {
     private float speedMultiplier;
 
-    public BoostTileEntity()
+    public BoostBlockEntity()
     {
         super(ModTileEntities.BOOST.get());
     }
 
-    public BoostTileEntity(float defaultSpeedMultiplier)
+    public BoostBlockEntity(float defaultSpeedMultiplier)
     {
         super(ModTileEntities.BOOST.get());
         this.speedMultiplier = defaultSpeedMultiplier;

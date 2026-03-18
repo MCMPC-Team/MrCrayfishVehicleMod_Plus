@@ -1,4 +1,4 @@
-package com.mrcrayfish.cvm.client.render.tileentity;
+package com.mrcrayfish.cvm.client.render.block.entity;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mrcrayfish.cvm.block.RotatedObjectBlock;
@@ -7,7 +7,7 @@ import com.mrcrayfish.cvm.client.raytrace.EntityRayTracer;
 import com.mrcrayfish.cvm.client.render.Axis;
 import com.mrcrayfish.cvm.entity.VehicleEntity;
 import com.mrcrayfish.cvm.init.ModBlocks;
-import com.mrcrayfish.cvm.tileentity.VehicleCrateTileEntity;
+import com.mrcrayfish.cvm.block.entity.VehicleCrateBlockEntity;
 import com.mrcrayfish.cvm.util.RenderUtil;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.Minecraft;
@@ -17,8 +17,8 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.model.ItemCameraTransforms;
 import net.minecraft.client.renderer.texture.AtlasTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.tileentity.TileEntityRenderer;
-import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
+import net.minecraft.client.renderer.block.entity.BlockEntityRenderer;
+import net.minecraft.client.renderer.block.entity.BlockEntityRendererDispatcher;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.util.Direction;
@@ -27,16 +27,16 @@ import org.apache.commons.lang3.tuple.Pair;
 /**
  * Author: MrCrayfish
  */
-public class VehicleCrateRenderer extends TileEntityRenderer<VehicleCrateTileEntity>
+public class VehicleCrateRenderer extends BlockEntityRenderer<VehicleCrateBlockEntity>
 {
-    public VehicleCrateRenderer(TileEntityRendererDispatcher dispatcher)
+    public VehicleCrateRenderer(BlockEntityRendererDispatcher dispatcher)
     {
         super(dispatcher);
     }
 
     @SuppressWarnings("unchecked")
     @Override
-    public void render(VehicleCrateTileEntity crate, float partialTicks, MatrixStack matrixStack, IRenderTypeBuffer renderTypeBuffer, int light, int overlay)
+    public void render(VehicleCrateBlockEntity crate, float partialTicks, MatrixStack matrixStack, IRenderTypeBuffer renderTypeBuffer, int light, int overlay)
     {
         BlockState state = crate.getLevel().getBlockState(crate.getBlockPos());
         if(state.getBlock() != ModBlocks.VEHICLE_CRATE.get())

@@ -1,4 +1,4 @@
-package com.mrcrayfish.cvm.client.render.tileentity;
+package com.mrcrayfish.cvm.client.render.block.entity;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.vertex.IVertexBuilder;
@@ -7,7 +7,7 @@ import com.mrcrayfish.cvm.client.render.Axis;
 import com.mrcrayfish.cvm.client.render.VehicleRenderRegistry;
 import com.mrcrayfish.cvm.entity.VehicleEntity;
 import com.mrcrayfish.cvm.init.ModBlocks;
-import com.mrcrayfish.cvm.tileentity.JackTileEntity;
+import com.mrcrayfish.cvm.block.entity.JackBlockEntity;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockRendererDispatcher;
@@ -15,8 +15,8 @@ import net.minecraft.client.renderer.IRenderTypeBuffer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.model.IBakedModel;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.tileentity.TileEntityRenderer;
-import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
+import net.minecraft.client.renderer.block.entity.BlockEntityRenderer;
+import net.minecraft.client.renderer.block.entity.BlockEntityRendererDispatcher;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.vector.Vector3d;
@@ -26,16 +26,16 @@ import java.util.Random;
 /**
  * Author: MrCrayfish
  */
-public class JackRenderer extends TileEntityRenderer<JackTileEntity>
+public class JackRenderer extends BlockEntityRenderer<JackBlockEntity>
 {
-    public JackRenderer(TileEntityRendererDispatcher dispatcher)
+    public JackRenderer(BlockEntityRendererDispatcher dispatcher)
     {
         super(dispatcher);
     }
 
     @Override
     @SuppressWarnings({"rawtypes", "unchecked"})
-    public void render(JackTileEntity jack, float partialTicks, MatrixStack matrixStack, IRenderTypeBuffer renderTypeBuffer, int light, int i1)
+    public void render(JackBlockEntity jack, float partialTicks, MatrixStack matrixStack, IRenderTypeBuffer renderTypeBuffer, int light, int i1)
     {
         if(!jack.hasLevel())
             return;
@@ -59,7 +59,7 @@ public class JackRenderer extends TileEntityRenderer<JackTileEntity>
 
         matrixStack.pushPose();
         {
-            float progress = (jack.prevLiftProgress + (jack.liftProgress - jack.prevLiftProgress) * partialTicks) / (float) JackTileEntity.MAX_LIFT_PROGRESS;
+            float progress = (jack.prevLiftProgress + (jack.liftProgress - jack.prevLiftProgress) * partialTicks) / (float) JackBlockEntity.MAX_LIFT_PROGRESS;
             matrixStack.translate(0, 0.5 * progress, 0);
 
             //Render the head
@@ -81,7 +81,7 @@ public class JackRenderer extends TileEntityRenderer<JackTileEntity>
                 {
                     matrixStack.translate(0, 1 * 0.0625, 0);
                     matrixStack.translate(0.5, 0.5, 0.5);
-                    float progress = (jack.prevLiftProgress + (jack.liftProgress - jack.prevLiftProgress) * partialTicks) / (float) JackTileEntity.MAX_LIFT_PROGRESS;
+                    float progress = (jack.prevLiftProgress + (jack.liftProgress - jack.prevLiftProgress) * partialTicks) / (float) JackBlockEntity.MAX_LIFT_PROGRESS;
                     matrixStack.translate(0, 0.5 * progress, 0);
 
                     VehicleEntity vehicle = (VehicleEntity) passenger;

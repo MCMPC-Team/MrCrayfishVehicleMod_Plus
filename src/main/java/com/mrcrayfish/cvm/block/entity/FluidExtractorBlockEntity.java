@@ -1,4 +1,4 @@
-package com.mrcrayfish.cvm.tileentity;
+package com.mrcrayfish.cvm.block.entity;
 
 import com.mrcrayfish.cvm.Config;
 import com.mrcrayfish.cvm.block.FluidMixerBlock;
@@ -18,7 +18,7 @@ import net.minecraft.inventory.container.Container;
 import net.minecraft.inventory.container.INamedContainerProvider;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.tileentity.ITickableTileEntity;
+import net.minecraft.block.entity.ITickableBlockEntity;
 import net.minecraft.util.Direction;
 import net.minecraft.util.IIntArray;
 import net.minecraft.util.INameable;
@@ -46,7 +46,7 @@ import java.util.stream.Collectors;
 /**
  * Author: MrCrayfish
  */
-public class FluidExtractorTileEntity extends TileFluidHandlerSynced implements IInventory, ITickableTileEntity, INamedContainerProvider, INameable
+public class FluidExtractorBlockEntity extends TileFluidHandlerSynced implements IInventory, ITickableBlockEntity, INamedContainerProvider, INameable
 {
     private NonNullList<ItemStack> inventory = NonNullList.withSize(7, ItemStack.EMPTY);
 
@@ -114,7 +114,7 @@ public class FluidExtractorTileEntity extends TileFluidHandlerSynced implements 
         }
     };
 
-    public FluidExtractorTileEntity()
+    public FluidExtractorBlockEntity()
     {
         super(ModTileEntities.FLUID_EXTRACTOR.get(), Config.SERVER.extractorCapacity.get(), stack -> true);
         this.capacity = Config.SERVER.extractorCapacity.get();

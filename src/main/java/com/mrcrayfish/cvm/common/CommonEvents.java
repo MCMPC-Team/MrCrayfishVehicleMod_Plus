@@ -15,15 +15,15 @@ import com.mrcrayfish.cvm.init.ModSounds;
 import com.mrcrayfish.cvm.item.FluidPipeItem;
 import com.mrcrayfish.cvm.network.PacketHandler;
 import com.mrcrayfish.cvm.network.message.MessageThrowVehicle;
-import com.mrcrayfish.cvm.tileentity.GasPumpTileEntity;
-import com.mrcrayfish.cvm.tileentity.JackTileEntity;
+import com.mrcrayfish.cvm.block.entity.GasPumpBlockEntity;
+import com.mrcrayfish.cvm.block.entity.JackBlockEntity;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.ActionResultType;
 import net.minecraft.util.Direction;
 import net.minecraft.util.Hand;
@@ -225,10 +225,10 @@ public class CommonEvents
                 if(event.getFace() == Direction.UP)
                 {
                     BlockPos pos = event.getPos();
-                    TileEntity tileEntity = event.getWorld().getBlockEntity(pos);
-                    if(tileEntity instanceof JackTileEntity)
+                    BlockEntity blockEntity = event.getWorld().getBlockEntity(pos);
+                    if(blockEntity instanceof JackBlockEntity)
                     {
-                        JackTileEntity jack = (JackTileEntity) tileEntity;
+                        JackBlockEntity jack = (JackBlockEntity) blockEntity;
                         if(jack.getJack() == null)
                         {
                             CompoundNBT tagCompound = HeldVehicleDataHandler.getHeldVehicle(player);
@@ -415,8 +415,8 @@ public class CommonEvents
             Optional<BlockPos> pos = SyncedPlayerData.instance().get(player, ModDataKeys.GAS_PUMP);
             if(pos.isPresent())
             {
-                TileEntity tileEntity = world.getBlockEntity(pos.get());
-                if(!(tileEntity instanceof GasPumpTileEntity))
+                BlockEntity blockEntity = world.getBlockEntity(pos.get());
+                if(!(blockEntity instanceof GasPumpBlockEntity))
                 {
                     SyncedPlayerData.instance().set(player, ModDataKeys.GAS_PUMP, Optional.empty());
                 }
@@ -443,8 +443,8 @@ public class CommonEvents
         }
         else if(event.getItemStack().getItem() instanceof FluidPipeItem)
         {
-            TileEntity relativeTileEntity = event.getWorld().getBlockEntity(event.getPos());
-            if(relativeTileEntity != null && relativeTileEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, event.getFace()).isPresent())
+            BlockEntity relativeBlockEntity = event.getWorld().getBlockEntity(event.getPos());
+            if(relativeBlockEntity != null && relativeBlockEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, event.getFace()).isPresent())
             {
                 event.setUseBlock(Event.Result.DENY);
                 event.setUseItem(Event.Result.ALLOW);

@@ -2,7 +2,7 @@ package com.mrcrayfish.cvm.block;
 
 import com.mrcrayfish.cvm.entity.PoweredVehicleEntity;
 import com.mrcrayfish.cvm.init.ModSounds;
-import com.mrcrayfish.cvm.tileentity.BoostTileEntity;
+import com.mrcrayfish.cvm.block.entity.BoostBlockEntity;
 import com.mrcrayfish.cvm.util.StateHelper;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
@@ -12,7 +12,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.item.BlockItemUseContext;
 import net.minecraft.state.BooleanProperty;
 import net.minecraft.state.StateContainer;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.Direction;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
@@ -68,10 +68,10 @@ public class BoostRampBlock extends RotatedObjectBlock
             if(facing == entity.getDirection())
             {
                 float speedMultiplier = 0.0F;
-                TileEntity tileEntity = world.getBlockEntity(pos);
-                if(tileEntity instanceof BoostTileEntity)
+                BlockEntity blockEntity = world.getBlockEntity(pos);
+                if(blockEntity instanceof BoostBlockEntity)
                 {
-                    speedMultiplier = ((BoostTileEntity) tileEntity).getSpeedMultiplier();
+                    speedMultiplier = ((BoostBlockEntity) blockEntity).getSpeedMultiplier();
                 }
 
                 PoweredVehicleEntity poweredVehicle = (PoweredVehicleEntity) entity;
@@ -132,15 +132,15 @@ public class BoostRampBlock extends RotatedObjectBlock
     }
 
     @Override
-    public boolean hasTileEntity(BlockState state)
+    public boolean hasBlockEntity(BlockState state)
     {
         return true;
     }
 
     @Nullable
     @Override
-    public TileEntity createTileEntity(BlockState state, IBlockReader world)
+    public BlockEntity createBlockEntity(BlockState state, IBlockReader world)
     {
-        return new BoostTileEntity(1.0F);
+        return new BoostBlockEntity(1.0F);
     }
 }

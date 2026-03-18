@@ -3,7 +3,7 @@ package com.mrcrayfish.cvm.world.storage.loot.functions;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
 import com.mrcrayfish.cvm.init.ModLootFunctions;
-import com.mrcrayfish.cvm.tileentity.IFluidTankWriter;
+import com.mrcrayfish.cvm.block.entity.IFluidTankWriter;
 import net.minecraft.block.BlockState;
 import net.minecraft.item.ItemStack;
 import net.minecraft.loot.LootContext;
@@ -13,7 +13,7 @@ import net.minecraft.loot.LootParameters;
 import net.minecraft.loot.conditions.ILootCondition;
 import net.minecraft.loot.functions.ILootFunction;
 import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler;
@@ -36,39 +36,39 @@ public class CopyFluidTanks extends LootFunction
         BlockState state = context.getParamOrNull(LootParameters.BLOCK_STATE);
         if(state != null && stack.getItem() == state.getBlock().asItem())
         {
-            TileEntity tileEntity = context.getParamOrNull(LootParameters.BLOCK_ENTITY);
-            if(tileEntity != null)
+            BlockEntity blockEntity = context.getParamOrNull(LootParameters.BLOCK_ENTITY);
+            if(blockEntity != null)
             {
-                CompoundNBT tileEntityTag = new CompoundNBT();
-                if(tileEntity instanceof TileFluidHandler)
+                CompoundNBT blockEntityTag = new CompoundNBT();
+                if(blockEntity instanceof TileFluidHandler)
                 {
-                    LazyOptional<IFluidHandler> handler = tileEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY);
+                    LazyOptional<IFluidHandler> handler = blockEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY);
                     handler.ifPresent(h ->
                     {
                         FluidTank tank = (FluidTank) h;
                         if(!tank.isEmpty())
                         {
-                            tank.writeToNBT(tileEntityTag);
+                            tank.writeToNBT(blockEntityTag);
                         }
                     });
                 }
-                else if(tileEntity instanceof IFluidTankWriter)
+                else if(blockEntity instanceof IFluidTankWriter)
                 {
-                    IFluidTankWriter writer = (IFluidTankWriter) tileEntity;
+                    IFluidTankWriter writer = (IFluidTankWriter) blockEntity;
                     if(!writer.areTanksEmpty())
                     {
-                        writer.writeTanks(tileEntityTag);
+                        writer.writeTanks(blockEntityTag);
                     }
                 }
 
-                if(!tileEntityTag.isEmpty())
+                if(!blockEntityTag.isEmpty())
                 {
                     CompoundNBT compound = stack.getTag();
                     if(compound == null)
                     {
                         compound = new CompoundNBT();
                     }
-                    compound.put("BlockEntityTag", tileEntityTag);
+                    compound.put("BlockEntityTag", blockEntityTag);
                     stack.setTag(compound);
                 }
             }

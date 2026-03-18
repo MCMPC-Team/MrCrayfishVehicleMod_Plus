@@ -1,7 +1,7 @@
 package com.mrcrayfish.cvm.block;
 
-import com.mrcrayfish.cvm.tileentity.FluidExtractorTileEntity;
-import com.mrcrayfish.cvm.util.TileEntityUtil;
+import com.mrcrayfish.cvm.block.entity.FluidExtractorBlockEntity;
+import com.mrcrayfish.cvm.util.BlockEntityUtil;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -16,7 +16,7 @@ import net.minecraft.item.Items;
 import net.minecraft.state.BooleanProperty;
 import net.minecraft.state.StateContainer;
 import net.minecraft.state.properties.BlockStateProperties;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.ActionResultType;
 import net.minecraft.util.Direction;
 import net.minecraft.util.Hand;
@@ -54,11 +54,11 @@ public class FluidExtractorBlock extends RotatedObjectBlock
                 return ActionResultType.SUCCESS;
             }
 
-            TileEntity tileEntity = world.getBlockEntity(pos);
-            if(tileEntity instanceof FluidExtractorTileEntity)
+            BlockEntity blockEntity = world.getBlockEntity(pos);
+            if(blockEntity instanceof FluidExtractorBlockEntity)
             {
-                TileEntityUtil.sendUpdatePacket(tileEntity, (ServerPlayerEntity) playerEntity);
-                NetworkHooks.openGui((ServerPlayerEntity) playerEntity, (INamedContainerProvider) tileEntity, pos);
+                BlockEntityUtil.sendUpdatePacket(blockEntity, (ServerPlayerEntity) playerEntity);
+                NetworkHooks.openGui((ServerPlayerEntity) playerEntity, (INamedContainerProvider) blockEntity, pos);
                 return ActionResultType.SUCCESS;
             }
         }
@@ -70,10 +70,10 @@ public class FluidExtractorBlock extends RotatedObjectBlock
     {
         if(state.getBlock() != newState.getBlock())
         {
-            TileEntity tileentity = worldIn.getBlockEntity(pos);
-            if(tileentity instanceof IInventory)
+            BlockEntity blockEntity = worldIn.getBlockEntity(pos);
+            if(block.entity instanceof IInventory)
             {
-                InventoryHelper.dropContents(worldIn, pos, (IInventory) tileentity);
+                InventoryHelper.dropContents(worldIn, pos, (IInventory) block.entity);
                 worldIn.updateNeighbourForOutputSignal(pos, this);
             }
             super.onRemove(state, worldIn, pos, newState, isMoving);
@@ -81,16 +81,16 @@ public class FluidExtractorBlock extends RotatedObjectBlock
     }
 
     @Override
-    public boolean hasTileEntity(BlockState state)
+    public boolean hasBlockEntity(BlockState state)
     {
         return true;
     }
 
     @Nullable
     @Override
-    public TileEntity createTileEntity(BlockState state, IBlockReader world)
+    public BlockEntity createBlockEntity(BlockState state, IBlockReader world)
     {
-        return new FluidExtractorTileEntity();
+        return new FluidExtractorBlockEntity();
     }
 
     @Override

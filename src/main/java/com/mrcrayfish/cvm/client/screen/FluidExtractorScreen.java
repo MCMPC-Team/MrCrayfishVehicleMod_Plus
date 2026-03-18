@@ -6,7 +6,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mrcrayfish.cvm.Config;
 import com.mrcrayfish.cvm.crafting.FluidEntry;
 import com.mrcrayfish.cvm.inventory.container.FluidExtractorContainer;
-import com.mrcrayfish.cvm.tileentity.FluidExtractorTileEntity;
+import com.mrcrayfish.cvm.block.entity.FluidExtractorBlockEntity;
 import com.mrcrayfish.cvm.util.FluidUtils;
 import com.mrcrayfish.cvm.util.RenderUtil;
 import net.minecraft.client.Minecraft;
@@ -29,13 +29,13 @@ public class FluidExtractorScreen extends ContainerScreen<FluidExtractorContaine
     private static final ResourceLocation GUI = new ResourceLocation("cvm:textures/gui/fluid_extractor.png");
 
     private PlayerInventory playerInventory;
-    private FluidExtractorTileEntity fluidExtractorTileEntity;
+    private FluidExtractorBlockEntity fluidExtractorBlockEntity;
 
     public FluidExtractorScreen(FluidExtractorContainer container, PlayerInventory playerInventory, ITextComponent title)
     {
         super(container, playerInventory, title);
         this.playerInventory = playerInventory;
-        this.fluidExtractorTileEntity = container.getFluidExtractor();
+        this.fluidExtractorBlockEntity = container.getFluidExtractor();
         this.imageWidth = 176;
         this.imageHeight = 166;
     }
@@ -49,14 +49,14 @@ public class FluidExtractorScreen extends ContainerScreen<FluidExtractorContaine
         int startX = (this.width - this.imageWidth) / 2;
         int startY = (this.height - this.imageHeight) / 2;
 
-        if(this.fluidExtractorTileEntity.getFluidStackTank() != null)
+        if(this.fluidExtractorBlockEntity.getFluidStackTank() != null)
         {
-            FluidStack stack = this.fluidExtractorTileEntity.getFluidStackTank();
+            FluidStack stack = this.fluidExtractorBlockEntity.getFluidStackTank();
             if(this.isMouseWithinRegion(startX + 127, startY + 14, 16, 59, mouseX, mouseY))
             {
                 if(stack.getAmount() > 0)
                 {
-                    this.renderTooltip(matrixStack, Lists.transform(Arrays.asList(new StringTextComponent(stack.getDisplayName().getString()), new StringTextComponent(TextFormatting.GRAY.toString() + this.fluidExtractorTileEntity.getFluidLevel() + "/" + this.fluidExtractorTileEntity.getCapacity() + " mB")), ITextComponent::getVisualOrderText), mouseX, mouseY);
+                    this.renderTooltip(matrixStack, Lists.transform(Arrays.asList(new StringTextComponent(stack.getDisplayName().getString()), new StringTextComponent(TextFormatting.GRAY.toString() + this.fluidExtractorBlockEntity.getFluidLevel() + "/" + this.fluidExtractorBlockEntity.getCapacity() + " mB")), ITextComponent::getVisualOrderText), mouseX, mouseY);
                 }
                 else
                 {
@@ -71,7 +71,7 @@ public class FluidExtractorScreen extends ContainerScreen<FluidExtractorContaine
     @Override
     protected void renderLabels(MatrixStack matrixStack, int mouseX, int mouseY)
     {
-        this.minecraft.font.draw(matrixStack, this.fluidExtractorTileEntity.getDisplayName().getString(), 8, 6, 4210752);
+        this.minecraft.font.draw(matrixStack, this.fluidExtractorBlockEntity.getDisplayName().getString(), 8, 6, 4210752);
         this.minecraft.font.draw(matrixStack, this.playerInventory.getDisplayName().getString(), 8, this.imageHeight - 96 + 2, 4210752);
     }
 
@@ -85,19 +85,19 @@ public class FluidExtractorScreen extends ContainerScreen<FluidExtractorContaine
         this.minecraft.getTextureManager().bind(GUI);
         this.blit(matrixStack, startX, startY, 0, 0, this.imageWidth, this.imageHeight);
 
-        if(this.fluidExtractorTileEntity.getRemainingFuel() >= 0)
+        if(this.fluidExtractorBlockEntity.getRemainingFuel() >= 0)
         {
-            int remainingFuel = (int) (14 * (this.fluidExtractorTileEntity.getRemainingFuel() / (double) this.fluidExtractorTileEntity.getFuelMaxProgress()));
+            int remainingFuel = (int) (14 * (this.fluidExtractorBlockEntity.getRemainingFuel() / (double) this.fluidExtractorBlockEntity.getFuelMaxProgress()));
             this.blit(matrixStack, startX + 64, startY + 53 + 14 - remainingFuel, 176, 14 - remainingFuel, 14, remainingFuel + 1);
         }
 
-        if(this.fluidExtractorTileEntity.canExtract())
+        if(this.fluidExtractorBlockEntity.canExtract())
         {
             int left = startX + 93 + 1;
             int top = startY + 34;
             int right = left + 23 - 1;
             int bottom = top + 16;
-            FluidEntry fluidExtract = this.fluidExtractorTileEntity.getCurrentRecipe().getResult();
+            FluidEntry fluidExtract = this.fluidExtractorBlockEntity.getCurrentRecipe().getResult();
             int fluidColor = -1;
             if(fluidExtract != null)
             {
@@ -105,12 +105,12 @@ public class FluidExtractorScreen extends ContainerScreen<FluidExtractorContaine
             }
             RenderUtil.drawGradientRectHorizontal(left, top, right, bottom, -1, fluidColor);
             this.blit(matrixStack, startX + 93, startY + 34, 176, 14, 23, 16);
-            double extractionPercentage = this.fluidExtractorTileEntity.getExtractionProgress() / (double) Config.SERVER.extractorExtractTime.get();
+            double extractionPercentage = this.fluidExtractorBlockEntity.getExtractionProgress() / (double) Config.SERVER.extractorExtractTime.get();
             int extractionProgress = (int) (22 * extractionPercentage + 1);
             this.blit(matrixStack, startX + 93 + extractionProgress, startY + 34, 93 + extractionProgress, 34, 23 - extractionProgress, 17);
         }
 
-        this.drawFluidTank(this.fluidExtractorTileEntity.getFluidStackTank(), matrixStack, startX + 127, startY + 14, this.fluidExtractorTileEntity.getFluidLevel() / (double) this.fluidExtractorTileEntity.getCapacity(), 59);
+        this.drawFluidTank(this.fluidExtractorBlockEntity.getFluidStackTank(), matrixStack, startX + 127, startY + 14, this.fluidExtractorBlockEntity.getFluidLevel() / (double) this.fluidExtractorBlockEntity.getCapacity(), 59);
     }
 
     private void drawFluidTank(FluidStack fluid, MatrixStack matrixStack, int x, int y, double level, int height)

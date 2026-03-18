@@ -14,12 +14,12 @@ import com.mrcrayfish.cvm.client.model.ComponentManager;
 import com.mrcrayfish.cvm.client.particle.DustParticle;
 import com.mrcrayfish.cvm.client.particle.TyreSmokeParticle;
 import com.mrcrayfish.cvm.client.raytrace.EntityRayTracer;
-import com.mrcrayfish.cvm.client.render.tileentity.FluidExtractorRenderer;
-import com.mrcrayfish.cvm.client.render.tileentity.FluidPumpRenderer;
-import com.mrcrayfish.cvm.client.render.tileentity.FuelDrumRenderer;
-import com.mrcrayfish.cvm.client.render.tileentity.GasPumpRenderer;
-import com.mrcrayfish.cvm.client.render.tileentity.GasPumpTankRenderer;
-import com.mrcrayfish.cvm.client.render.tileentity.VehicleCrateRenderer;
+import com.mrcrayfish.cvm.client.render.block.entity.FluidExtractorRenderer;
+import com.mrcrayfish.cvm.client.render.block.entity.FluidPumpRenderer;
+import com.mrcrayfish.cvm.client.render.block.entity.FuelDrumRenderer;
+import com.mrcrayfish.cvm.client.render.block.entity.GasPumpRenderer;
+import com.mrcrayfish.cvm.client.render.block.entity.GasPumpTankRenderer;
+import com.mrcrayfish.cvm.client.render.block.entity.VehicleCrateRenderer;
 import com.mrcrayfish.cvm.client.render.vehicle.*;
 import com.mrcrayfish.cvm.client.screen.EditVehicleScreen;
 import com.mrcrayfish.cvm.client.screen.FluidExtractorScreen;
@@ -99,7 +99,7 @@ public class ClientHandler
         setupCustomBlockModels();
         setupRenderLayers();
         setupVehicleRenders();
-        setupTileEntityRenderers();
+        setupBlockEntityRenderers();
         setupScreenFactories();
         setupItemColors();
         setupInteractableVehicles();
@@ -173,16 +173,16 @@ public class ClientHandler
         RenderingRegistry.registerEntityRenderingHandler(ModEntities.JACK.get(), com.mrcrayfish.cvm.client.render.JackRenderer::new);
     }
 
-    private static void setupTileEntityRenderers()
+    private static void setupBlockEntityRenderers()
     {
-        ClientRegistry.bindTileEntityRenderer(ModTileEntities.FLUID_EXTRACTOR.get(), FluidExtractorRenderer::new);
-        ClientRegistry.bindTileEntityRenderer(ModTileEntities.FUEL_DRUM.get(), FuelDrumRenderer::new);
-        ClientRegistry.bindTileEntityRenderer(ModTileEntities.INDUSTRIAL_FUEL_DRUM.get(), FuelDrumRenderer::new);
-        ClientRegistry.bindTileEntityRenderer(ModTileEntities.VEHICLE_CRATE.get(), VehicleCrateRenderer::new);
-        ClientRegistry.bindTileEntityRenderer(ModTileEntities.JACK.get(), com.mrcrayfish.cvm.client.render.tileentity.JackRenderer::new);
-        ClientRegistry.bindTileEntityRenderer(ModTileEntities.GAS_PUMP.get(), GasPumpRenderer::new);
-        ClientRegistry.bindTileEntityRenderer(ModTileEntities.GAS_PUMP_TANK.get(), GasPumpTankRenderer::new);
-        ClientRegistry.bindTileEntityRenderer(ModTileEntities.FLUID_PUMP.get(), FluidPumpRenderer::new);
+        ClientRegistry.bindBlockEntityRenderer(ModTileEntities.FLUID_EXTRACTOR.get(), FluidExtractorRenderer::new);
+        ClientRegistry.bindBlockEntityRenderer(ModTileEntities.FUEL_DRUM.get(), FuelDrumRenderer::new);
+        ClientRegistry.bindBlockEntityRenderer(ModTileEntities.INDUSTRIAL_FUEL_DRUM.get(), FuelDrumRenderer::new);
+        ClientRegistry.bindBlockEntityRenderer(ModTileEntities.VEHICLE_CRATE.get(), VehicleCrateRenderer::new);
+        ClientRegistry.bindBlockEntityRenderer(ModTileEntities.JACK.get(), com.mrcrayfish.cvm.client.render.block.entity.JackRenderer::new);
+        ClientRegistry.bindBlockEntityRenderer(ModTileEntities.GAS_PUMP.get(), GasPumpRenderer::new);
+        ClientRegistry.bindBlockEntityRenderer(ModTileEntities.GAS_PUMP_TANK.get(), GasPumpTankRenderer::new);
+        ClientRegistry.bindBlockEntityRenderer(ModTileEntities.FLUID_PUMP.get(), FluidPumpRenderer::new);
     }
 
     private static void setupScreenFactories()

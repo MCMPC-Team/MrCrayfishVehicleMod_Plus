@@ -1,8 +1,8 @@
-package com.mrcrayfish.cvm.client.render.tileentity;
+package com.mrcrayfish.cvm.client.render.block.entity;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.vertex.IVertexBuilder;
-import com.mrcrayfish.cvm.tileentity.FuelDrumTileEntity;
+import com.mrcrayfish.cvm.block.entity.FuelDrumBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.renderer.IRenderTypeBuffer;
@@ -10,8 +10,8 @@ import net.minecraft.client.renderer.RenderState;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.AtlasTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.renderer.tileentity.TileEntityRenderer;
-import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
+import net.minecraft.client.renderer.block.entity.BlockEntityRenderer;
+import net.minecraft.client.renderer.block.entity.BlockEntityRendererDispatcher;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.inventory.container.PlayerContainer;
 import net.minecraft.util.math.BlockRayTraceResult;
@@ -24,27 +24,27 @@ import org.lwjgl.opengl.GL11;
 /**
  * Author: MrCrayfish
  */
-public class FuelDrumRenderer extends TileEntityRenderer<FuelDrumTileEntity>
+public class FuelDrumRenderer extends BlockEntityRenderer<FuelDrumBlockEntity>
 {
     public static final RenderType LABEL_BACKGROUND = RenderType.create("cvm:fuel_drum_label_background", DefaultVertexFormats.POSITION_COLOR, GL11.GL_QUADS, 256, RenderType.State.builder().createCompositeState(false));
     public static final RenderType LABEL_FLUID = RenderType.create("cvm:fuel_drum_label_fluid", DefaultVertexFormats.POSITION_TEX, GL11.GL_QUADS, 256, RenderType.State.builder().setTextureState(new RenderState.TextureState(PlayerContainer.BLOCK_ATLAS, false, true)).createCompositeState(false));
 
-    public FuelDrumRenderer(TileEntityRendererDispatcher dispatcher)
+    public FuelDrumRenderer(BlockEntityRendererDispatcher dispatcher)
     {
         super(dispatcher);
     }
 
     @Override
-    public void render(FuelDrumTileEntity fuelDrumTileEntity, float partialTicks, MatrixStack matrixStack, IRenderTypeBuffer renderTypeBuffer, int lightTexture, int overlayTexture)
+    public void render(FuelDrumBlockEntity fuelDrumBlockEntity, float partialTicks, MatrixStack matrixStack, IRenderTypeBuffer renderTypeBuffer, int lightTexture, int overlayTexture)
     {
         if(Minecraft.getInstance().player.isCrouching())
         {
-            if(fuelDrumTileEntity.hasFluid() && this.renderer.cameraHitResult != null && this.renderer.cameraHitResult.getType() == RayTraceResult.Type.BLOCK)
+            if(fuelDrumBlockEntity.hasFluid() && this.renderer.cameraHitResult != null && this.renderer.cameraHitResult.getType() == RayTraceResult.Type.BLOCK)
             {
                 BlockRayTraceResult result = (BlockRayTraceResult) this.renderer.cameraHitResult;
-                if(result.getBlockPos().equals(fuelDrumTileEntity.getBlockPos()))
+                if(result.getBlockPos().equals(fuelDrumBlockEntity.getBlockPos()))
                 {
-                    this.drawFluidLabel(this.renderer.font, fuelDrumTileEntity.getFluidTank(), matrixStack, renderTypeBuffer);
+                    this.drawFluidLabel(this.renderer.font, fuelDrumBlockEntity.getFluidTank(), matrixStack, renderTypeBuffer);
                 }
             }
         }

@@ -11,7 +11,7 @@ import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUseContext;
 import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.ActionResultType;
 import net.minecraft.util.NonNullList;
 import net.minecraft.util.text.ITextComponent;
@@ -88,10 +88,10 @@ public class JerryCanItem extends Item
     public ActionResultType onItemUseFirst(ItemStack stack, ItemUseContext context)
     {
         // This is such ugly code
-        TileEntity tileEntity = context.getLevel().getBlockEntity(context.getClickedPos());
-        if(tileEntity != null && context.getPlayer() != null)
+        BlockEntity blockEntity = context.getLevel().getBlockEntity(context.getClickedPos());
+        if(blockEntity != null && context.getPlayer() != null)
         {
-            LazyOptional<IFluidHandler> lazyOptional = tileEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, context.getClickedFace());
+            LazyOptional<IFluidHandler> lazyOptional = blockEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, context.getClickedFace());
             if(lazyOptional.isPresent())
             {
                 Optional<IFluidHandler> optional = lazyOptional.resolve();

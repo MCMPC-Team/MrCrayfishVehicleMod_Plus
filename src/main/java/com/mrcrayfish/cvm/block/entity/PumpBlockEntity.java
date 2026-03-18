@@ -1,4 +1,4 @@
-package com.mrcrayfish.cvm.tileentity;
+package com.mrcrayfish.cvm.block.entity;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableMap;
@@ -9,11 +9,11 @@ import com.mrcrayfish.cvm.block.FluidPumpBlock;
 import com.mrcrayfish.cvm.common.FluidNetworkHandler;
 import com.mrcrayfish.cvm.init.ModTileEntities;
 import com.mrcrayfish.cvm.util.FluidUtils;
-import com.mrcrayfish.cvm.util.TileEntityUtil;
+import com.mrcrayfish.cvm.util.BlockEntityUtil;
 import net.minecraft.block.BlockState;
 import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.tileentity.ITickableTileEntity;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.ITickableBlockEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.Direction;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -31,7 +31,7 @@ import java.util.function.Function;
 /**
  * Author: MrCrayfish
  */
-public class PumpTileEntity extends PipeTileEntity implements ITickableTileEntity
+public class PumpBlockEntity extends PipeBlockEntity implements ITickableBlockEntity
 {
     private int lastHandlerIndex;
     private boolean validatedNetwork;
@@ -39,7 +39,7 @@ public class PumpTileEntity extends PipeTileEntity implements ITickableTileEntit
     private List<Pair<BlockPos, Direction>> fluidHandlers = new ArrayList<>();
     private PowerMode powerMode = PowerMode.ALWAYS_ACTIVE;
 
-    public PumpTileEntity()
+    public PumpBlockEntity()
     {
         super(ModTileEntities.FLUID_PUMP.get());
     }
@@ -201,13 +201,13 @@ public class PumpTileEntity extends PipeTileEntity implements ITickableTileEntit
             {
                 if(state.getValue(FluidPipeBlock.CONNECTED_PIPES[direction.get3DDataValue()]))
                 {
-                    TileEntity selfTileEntity = this.level.getBlockEntity(pos);
-                    if(selfTileEntity instanceof PipeTileEntity)
+                    BlockEntity selfBlockEntity = this.level.getBlockEntity(pos);
+                    if(selfBlockEntity instanceof PipeBlockEntity)
                     {
-                        PipeTileEntity pipeTileEntity = (PipeTileEntity) selfTileEntity;
-                        pipeTileEntity.addPump(this.worldPosition);
-                        node.tileEntity = new WeakReference<>(pipeTileEntity);
-                        FluidNetworkHandler.instance().addPipeForUpdate(pipeTileEntity);
+                        PipeBlockEntity pipeBlockEntity = (PipeBlockEntity) selfBlockEntity;
+                        pipeBlockEntity.addPump(this.worldPosition);
+                        node.blockEntity = new WeakReference<>(pipeBlockEntity);
+                        FluidNetworkHandler.instance().addPipeForUpdate(pipeBlockEntity);
                     }
 
                     if(!(state.getBlock() instanceof FluidPumpBlock) && this.level.hasNeighborSignal(pos))
@@ -217,8 +217,8 @@ public class PumpTileEntity extends PipeTileEntity implements ITickableTileEntit
                         continue;
 
                     BlockPos relativePos = pos.relative(direction);
-                    TileEntity relativeTileEntity = this.level.getBlockEntity(relativePos);
-                    if(relativeTileEntity != null && relativeTileEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, direction.getOpposite()).isPresent())
+                    BlockEntity relativeBlockEntity = this.level.getBlockEntity(relativePos);
+                    if(relativeBlockEntity != null && relativeBlockEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, direction.getOpposite()).isPresent())
                     {
                         this.fluidHandlers.add(Pair.of(relativePos, direction.getOpposite()));
                     }
@@ -234,8 +234,8 @@ public class PumpTileEntity extends PipeTileEntity implements ITickableTileEntit
                 continue;
 
             BlockPos relativePos = this.worldPosition.relative(direction);
-            TileEntity relativeTileEntity = this.level.getBlockEntity(relativePos);
-            if(relativeTileEntity != null && relativeTileEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, direction.getOpposite()).isPresent())
+            BlockEntity relativeBlockEntity = this.level.getBlockEntity(relativePos);
+            if(relativeBlockEntity != null && relativeBlockEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, direction.getOpposite()).isPresent())
             {
                 this.fluidHandlers.add(Pair.of(relativePos, direction.getOpposite()));
             }
@@ -246,11 +246,11 @@ public class PumpTileEntity extends PipeTileEntity implements ITickableTileEntit
     {
         this.fluidNetwork.forEach((pos, node) ->
         {
-            PipeTileEntity tileEntity = node.tileEntity.get();
-            if(tileEntity != null)
+            PipeBlockEntity blockEntity = node.blockEntity.get();
+            if(blockEntity != null)
             {
-                tileEntity.removePump(this.worldPosition);
-                FluidNetworkHandler.instance().addPipeForUpdate(tileEntity);
+                blockEntity.removePump(this.worldPosition);
+                FluidNetworkHandler.instance().addPipeForUpdate(blockEntity);
             }
         });
     }
@@ -262,10 +262,10 @@ public class PumpTileEntity extends PipeTileEntity implements ITickableTileEntit
         {
             if(world.isLoaded(pair.getLeft()))
             {
-                TileEntity tileEntity = world.getBlockEntity(pair.getLeft());
-                if(tileEntity != null)
+                BlockEntity blockEntity = world.getBlockEntity(pair.getLeft());
+                if(blockEntity != null)
                 {
-                    LazyOptional<IFluidHandler> lazyOptional = tileEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, pair.getRight());
+                    LazyOptional<IFluidHandler> lazyOptional = blockEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, pair.getRight());
                     if(lazyOptional.isPresent())
                     {
                         Optional<IFluidHandler> handler = lazyOptional.resolve();
@@ -280,10 +280,10 @@ public class PumpTileEntity extends PipeTileEntity implements ITickableTileEntit
     public Optional<IFluidHandler> getSourceFluidHandler(World world)
     {
         Direction direction = this.getBlockState().getValue(FluidPumpBlock.DIRECTION);
-        TileEntity tileEntity = world.getBlockEntity(this.worldPosition.relative(direction.getOpposite()));
-        if(tileEntity != null)
+        BlockEntity blockEntity = world.getBlockEntity(this.worldPosition.relative(direction.getOpposite()));
+        if(blockEntity != null)
         {
-            LazyOptional<IFluidHandler> lazyOptional = tileEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, direction);
+            LazyOptional<IFluidHandler> lazyOptional = blockEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, direction);
             if(lazyOptional.isPresent())
             {
                 return lazyOptional.resolve();
@@ -299,7 +299,7 @@ public class PumpTileEntity extends PipeTileEntity implements ITickableTileEntit
         {
             CompoundNBT compound = new CompoundNBT();
             this.writePowerMode(compound);
-            TileEntityUtil.sendUpdatePacket(this, super.save(compound));
+            BlockEntityUtil.sendUpdatePacket(this, super.save(compound));
             BlockState state = this.getBlockState();
             state = ((FluidPumpBlock) state.getBlock()).getDisabledState(state, this.level, this.worldPosition);
             this.level.setBlock(this.worldPosition, state, Constants.BlockFlags.BLOCK_UPDATE | Constants.BlockFlags.RERENDER_MAIN_THREAD);
@@ -330,7 +330,7 @@ public class PumpTileEntity extends PipeTileEntity implements ITickableTileEntit
 
     private static class PipeNode
     {
-        private WeakReference<PipeTileEntity> tileEntity;
+        private WeakReference<PipeBlockEntity> blockEntity;
     }
 
     public enum PowerMode
@@ -341,15 +341,15 @@ public class PumpTileEntity extends PipeTileEntity implements ITickableTileEntit
 
         private static final String LANG_KEY_CHAT_PREFIX = Reference.MOD_ID + ".chat.pump.power";
         private String key;
-        private Function<PumpTileEntity, Boolean> function;
+        private Function<PumpBlockEntity, Boolean> function;
 
-        PowerMode(String key, Function<PumpTileEntity, Boolean> function)
+        PowerMode(String key, Function<PumpBlockEntity, Boolean> function)
         {
             this.key = String.join(".", LANG_KEY_CHAT_PREFIX, key);
             this.function = function;
         }
 
-        public boolean test(PumpTileEntity pump)
+        public boolean test(PumpBlockEntity pump)
         {
             return this.function.apply(pump);
         }

@@ -24,7 +24,7 @@ import com.mrcrayfish.cvm.item.EngineItem;
 import com.mrcrayfish.cvm.item.WheelItem;
 import com.mrcrayfish.cvm.network.PacketHandler;
 import com.mrcrayfish.cvm.network.message.MessageCraftVehicle;
-import com.mrcrayfish.cvm.tileentity.WorkstationTileEntity;
+import com.mrcrayfish.cvm.block.entity.WorkstationBlockEntity;
 import com.mrcrayfish.cvm.util.CommonUtils;
 import com.mrcrayfish.cvm.util.InventoryUtil;
 import net.minecraft.client.Minecraft;
@@ -71,7 +71,7 @@ public class WorkstationScreen extends ContainerScreen<WorkstationContainer>
     private final List<MaterialItem> materials;
     private List<MaterialItem> filteredMaterials;
     private final PlayerInventory playerInventory;
-    private final WorkstationTileEntity workstation;
+    private final WorkstationBlockEntity workstation;
     private Button btnCraft;
     private CheckBox checkBoxMaterials;
     private boolean validEngine;
@@ -83,7 +83,7 @@ public class WorkstationScreen extends ContainerScreen<WorkstationContainer>
     {
         super(container, playerInventory, title);
         this.playerInventory = playerInventory;
-        this.workstation = container.getTileEntity();
+        this.workstation = container.getBlockEntity();
         this.imageWidth = 256;
         this.imageHeight = 184;
         this.inventoryLabelY = this.imageHeight - 93;

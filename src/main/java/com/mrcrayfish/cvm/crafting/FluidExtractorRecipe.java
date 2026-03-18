@@ -1,7 +1,7 @@
 package com.mrcrayfish.cvm.crafting;
 
 import com.mrcrayfish.cvm.init.ModRecipeSerializers;
-import com.mrcrayfish.cvm.tileentity.FluidExtractorTileEntity;
+import com.mrcrayfish.cvm.block.entity.FluidExtractorBlockEntity;
 import com.mrcrayfish.cvm.util.InventoryUtil;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
@@ -13,7 +13,7 @@ import net.minecraft.world.World;
 /**
  * Author: MrCrayfish
  */
-public class FluidExtractorRecipe implements IRecipe<FluidExtractorTileEntity>
+public class FluidExtractorRecipe implements IRecipe<FluidExtractorBlockEntity>
 {
     private ResourceLocation id;
     private ItemStack ingredient;
@@ -37,14 +37,14 @@ public class FluidExtractorRecipe implements IRecipe<FluidExtractorTileEntity>
     }
 
     @Override
-    public boolean matches(FluidExtractorTileEntity fluidExtractor, World worldIn)
+    public boolean matches(FluidExtractorBlockEntity fluidExtractor, World worldIn)
     {
-        ItemStack source = fluidExtractor.getItem(FluidExtractorTileEntity.SLOT_FLUID_SOURCE);
+        ItemStack source = fluidExtractor.getItem(FluidExtractorBlockEntity.SLOT_FLUID_SOURCE);
         return InventoryUtil.areItemStacksEqualIgnoreCount(source, this.ingredient);
     }
 
     @Override
-    public ItemStack assemble(FluidExtractorTileEntity inv)
+    public ItemStack assemble(FluidExtractorBlockEntity inv)
     {
         return ItemStack.EMPTY;
     }

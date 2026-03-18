@@ -6,7 +6,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mrcrayfish.cvm.Config;
 import com.mrcrayfish.cvm.init.ModFluids;
 import com.mrcrayfish.cvm.inventory.container.FluidMixerContainer;
-import com.mrcrayfish.cvm.tileentity.FluidMixerTileEntity;
+import com.mrcrayfish.cvm.block.entity.FluidMixerBlockEntity;
 import com.mrcrayfish.cvm.util.FluidUtils;
 import com.mrcrayfish.cvm.util.RenderUtil;
 import net.minecraft.client.gui.screen.inventory.ContainerScreen;
@@ -29,13 +29,13 @@ public class FluidMixerScreen extends ContainerScreen<FluidMixerContainer>
     private static final ResourceLocation GUI = new ResourceLocation("cvm:textures/gui/fluid_mixer.png");
 
     private PlayerInventory playerInventory;
-    private FluidMixerTileEntity fluidMixerTileEntity;
+    private FluidMixerBlockEntity fluidMixerBlockEntity;
 
     public FluidMixerScreen(FluidMixerContainer container, PlayerInventory playerInventory, ITextComponent title)
     {
         super(container, playerInventory, title);
         this.playerInventory = playerInventory;
-        this.fluidMixerTileEntity = container.getFluidExtractor();
+        this.fluidMixerBlockEntity = container.getFluidExtractor();
         this.imageWidth = 176;
         this.imageHeight = 180;
     }
@@ -49,14 +49,14 @@ public class FluidMixerScreen extends ContainerScreen<FluidMixerContainer>
         int startX = (this.width - this.imageWidth) / 2;
         int startY = (this.height - this.imageHeight) / 2;
 
-        if(this.fluidMixerTileEntity.getBlazeFluidStack() != null)
+        if(this.fluidMixerBlockEntity.getBlazeFluidStack() != null)
         {
-            FluidStack stack = this.fluidMixerTileEntity.getBlazeFluidStack();
+            FluidStack stack = this.fluidMixerBlockEntity.getBlazeFluidStack();
             if(this.isMouseWithinRegion(startX + 33, startY + 17, 16, 29, mouseX, mouseY))
             {
                 if(stack.getAmount() > 0)
                 {
-                    this.renderTooltip(matrixStack, Lists.transform(Arrays.asList(new StringTextComponent(stack.getDisplayName().getString()), new StringTextComponent(TextFormatting.GRAY.toString() + this.fluidMixerTileEntity.getBlazeLevel() + "/" + this.fluidMixerTileEntity.getBlazeTank().getCapacity() + " mB")), ITextComponent::getVisualOrderText), mouseX, mouseY);
+                    this.renderTooltip(matrixStack, Lists.transform(Arrays.asList(new StringTextComponent(stack.getDisplayName().getString()), new StringTextComponent(TextFormatting.GRAY.toString() + this.fluidMixerBlockEntity.getBlazeLevel() + "/" + this.fluidMixerBlockEntity.getBlazeTank().getCapacity() + " mB")), ITextComponent::getVisualOrderText), mouseX, mouseY);
                 }
                 else
                 {
@@ -65,14 +65,14 @@ public class FluidMixerScreen extends ContainerScreen<FluidMixerContainer>
             }
         }
 
-        if(this.fluidMixerTileEntity.getEnderSapFluidStack() != null)
+        if(this.fluidMixerBlockEntity.getEnderSapFluidStack() != null)
         {
-            FluidStack stack = this.fluidMixerTileEntity.getEnderSapFluidStack();
+            FluidStack stack = this.fluidMixerBlockEntity.getEnderSapFluidStack();
             if(this.isMouseWithinRegion(startX + 33, startY + 52, 16, 29, mouseX, mouseY))
             {
                 if(stack.getAmount() > 0)
                 {
-                    this.renderTooltip(matrixStack, Lists.transform(Arrays.asList(new StringTextComponent(stack.getDisplayName().getString()), new StringTextComponent(TextFormatting.GRAY.toString() + this.fluidMixerTileEntity.getEnderSapLevel() + "/" + this.fluidMixerTileEntity.getEnderSapTank().getCapacity() + " mB")), ITextComponent::getVisualOrderText), mouseX, mouseY);
+                    this.renderTooltip(matrixStack, Lists.transform(Arrays.asList(new StringTextComponent(stack.getDisplayName().getString()), new StringTextComponent(TextFormatting.GRAY.toString() + this.fluidMixerBlockEntity.getEnderSapLevel() + "/" + this.fluidMixerBlockEntity.getEnderSapTank().getCapacity() + " mB")), ITextComponent::getVisualOrderText), mouseX, mouseY);
                 }
                 else
                 {
@@ -81,14 +81,14 @@ public class FluidMixerScreen extends ContainerScreen<FluidMixerContainer>
             }
         }
 
-        if(this.fluidMixerTileEntity.getFueliumFluidStack() != null)
+        if(this.fluidMixerBlockEntity.getFueliumFluidStack() != null)
         {
-            FluidStack stack = this.fluidMixerTileEntity.getFueliumFluidStack();
+            FluidStack stack = this.fluidMixerBlockEntity.getFueliumFluidStack();
             if(this.isMouseWithinRegion(startX + 151, startY + 20, 16, 59, mouseX, mouseY))
             {
                 if(stack.getAmount() > 0)
                 {
-                    this.renderTooltip(matrixStack, Lists.transform(Arrays.asList(new StringTextComponent(stack.getDisplayName().getString()), new StringTextComponent(TextFormatting.GRAY.toString() + this.fluidMixerTileEntity.getFueliumLevel() + "/" + this.fluidMixerTileEntity.getFueliumTank().getCapacity() + " mB")), ITextComponent::getVisualOrderText), mouseX, mouseY);
+                    this.renderTooltip(matrixStack, Lists.transform(Arrays.asList(new StringTextComponent(stack.getDisplayName().getString()), new StringTextComponent(TextFormatting.GRAY.toString() + this.fluidMixerBlockEntity.getFueliumLevel() + "/" + this.fluidMixerBlockEntity.getFueliumTank().getCapacity() + " mB")), ITextComponent::getVisualOrderText), mouseX, mouseY);
                 }
                 else
                 {
@@ -103,7 +103,7 @@ public class FluidMixerScreen extends ContainerScreen<FluidMixerContainer>
     @Override
     protected void renderLabels(MatrixStack matrixStack, int mouseX, int mouseY)
     {
-        this.minecraft.font.draw(matrixStack, this.fluidMixerTileEntity.getDisplayName().getString(), 8, 6, 4210752);
+        this.minecraft.font.draw(matrixStack, this.fluidMixerBlockEntity.getDisplayName().getString(), 8, 6, 4210752);
         this.minecraft.font.draw(matrixStack, this.playerInventory.getDisplayName().getString(), 8, this.imageHeight - 96 + 2, 4210752);
     }
 
@@ -117,16 +117,16 @@ public class FluidMixerScreen extends ContainerScreen<FluidMixerContainer>
         this.minecraft.getTextureManager().bind(GUI);
         this.blit(matrixStack, startX, startY, 0, 0, this.imageWidth, this.imageHeight);
 
-        if(this.fluidMixerTileEntity.getRemainingFuel() >= 0)
+        if(this.fluidMixerBlockEntity.getRemainingFuel() >= 0)
         {
-            int remainingFuel = (int) (14 * (this.fluidMixerTileEntity.getRemainingFuel() / (double) this.fluidMixerTileEntity.getFuelMaxProgress()));
+            int remainingFuel = (int) (14 * (this.fluidMixerBlockEntity.getRemainingFuel() / (double) this.fluidMixerBlockEntity.getFuelMaxProgress()));
             this.blit(matrixStack, startX + 9, startY + 31 + 14 - remainingFuel, 176, 14 - remainingFuel, 14, remainingFuel + 1);
         }
 
-        if(this.fluidMixerTileEntity.canMix())
+        if(this.fluidMixerBlockEntity.canMix())
         {
-            int blazeColorRGB = FluidUtils.getAverageFluidColor(this.fluidMixerTileEntity.getBlazeFluidStack().getFluid());
-            int sapColorRGB = FluidUtils.getAverageFluidColor(this.fluidMixerTileEntity.getEnderSapFluidStack().getFluid());
+            int blazeColorRGB = FluidUtils.getAverageFluidColor(this.fluidMixerBlockEntity.getBlazeFluidStack().getFluid());
+            int sapColorRGB = FluidUtils.getAverageFluidColor(this.fluidMixerBlockEntity.getEnderSapFluidStack().getFluid());
             int blazeColor = (130 << 24) | blazeColorRGB;
             int sapColor = (130 << 24) | sapColorRGB;
             int redBlaze = blazeColor >> 16 & 255;
@@ -139,7 +139,7 @@ public class FluidMixerScreen extends ContainerScreen<FluidMixerContainer>
                     | ((((greenBlaze + greenSap) / 2) & 255) << 8) | ((((blueBlaze + blueSap) / 2) & 255));
             int statrColor = (130 << 24) | statrColorRGB;
             int fluidColor = (130 << 24) | FluidUtils.getAverageFluidColor(ModFluids.FUELIUM.get()); //TODO change to recipe
-            double extractionPercentage = this.fluidMixerTileEntity.getExtractionProgress() / (double) Config.SERVER.mixerMixTime.get();
+            double extractionPercentage = this.fluidMixerBlockEntity.getExtractionProgress() / (double) Config.SERVER.mixerMixTime.get();
 
             double lenghtItem = 76;
             double lenghtHorizontal = 12;
@@ -205,9 +205,9 @@ public class FluidMixerScreen extends ContainerScreen<FluidMixerContainer>
             }
         }
 
-        this.drawSmallFluidTank(this.fluidMixerTileEntity.getBlazeFluidStack(), matrixStack, startX + 33, startY + 17, this.fluidMixerTileEntity.getBlazeLevel() / (double) this.fluidMixerTileEntity.getBlazeTank().getCapacity());
-        this.drawSmallFluidTank(this.fluidMixerTileEntity.getEnderSapFluidStack(), matrixStack, startX + 33, startY + 52, this.fluidMixerTileEntity.getEnderSapLevel() / (double) this.fluidMixerTileEntity.getEnderSapTank().getCapacity());
-        this.drawFluidTank(this.fluidMixerTileEntity.getFueliumFluidStack(), matrixStack, startX + 151, startY + 20, this.fluidMixerTileEntity.getFueliumLevel() / (double) this.fluidMixerTileEntity.getFueliumTank().getCapacity());
+        this.drawSmallFluidTank(this.fluidMixerBlockEntity.getBlazeFluidStack(), matrixStack, startX + 33, startY + 17, this.fluidMixerBlockEntity.getBlazeLevel() / (double) this.fluidMixerBlockEntity.getBlazeTank().getCapacity());
+        this.drawSmallFluidTank(this.fluidMixerBlockEntity.getEnderSapFluidStack(), matrixStack, startX + 33, startY + 52, this.fluidMixerBlockEntity.getEnderSapLevel() / (double) this.fluidMixerBlockEntity.getEnderSapTank().getCapacity());
+        this.drawFluidTank(this.fluidMixerBlockEntity.getFueliumFluidStack(), matrixStack, startX + 151, startY + 20, this.fluidMixerBlockEntity.getFueliumLevel() / (double) this.fluidMixerBlockEntity.getFueliumTank().getCapacity());
     }
 
     private void drawFluidTank(FluidStack fluid, MatrixStack matrixStack, int x, int y, double level)

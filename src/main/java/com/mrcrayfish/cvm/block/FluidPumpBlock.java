@@ -1,8 +1,8 @@
 package com.mrcrayfish.cvm.block;
 
 import com.mrcrayfish.cvm.init.ModItems;
-import com.mrcrayfish.cvm.tileentity.PipeTileEntity;
-import com.mrcrayfish.cvm.tileentity.PumpTileEntity;
+import com.mrcrayfish.cvm.block.entity.PipeBlockEntity;
+import com.mrcrayfish.cvm.block.entity.PumpBlockEntity;
 import com.mrcrayfish.cvm.util.VoxelShapeHelper;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -11,7 +11,7 @@ import net.minecraft.item.BlockItemUseContext;
 import net.minecraft.state.DirectionProperty;
 import net.minecraft.state.StateContainer;
 import net.minecraft.state.properties.BlockStateProperties;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.ActionResultType;
 import net.minecraft.util.Direction;
 import net.minecraft.util.Hand;
@@ -82,20 +82,20 @@ public class FluidPumpBlock extends FluidPipeBlock
 
         if(!world.isClientSide())
         {
-            PipeTileEntity tileEntity = getPipeTileEntity(world, pos);
-            if(tileEntity instanceof PumpTileEntity)
+            PipeBlockEntity blockEntity = getPipeBlockEntity(world, pos);
+            if(blockEntity instanceof PumpBlockEntity)
             {
-                PumpTileEntity pumpTileEntity = (PumpTileEntity) tileEntity;
+                PumpBlockEntity pumpBlockEntity = (PumpBlockEntity) blockEntity;
 
                 /*if(!FMLLoader.isProduction())
                 {
-                    pumpTileEntity.invalidatePipeNetwork();
+                    pumpBlockEntity.invalidatePipeNetwork();
                 }*/
 
                 Vector3d localHitVec = result.getLocation().add(-pos.getX(), -pos.getY(), -pos.getZ());
                 if(player.getItemInHand(hand).getItem() == ModItems.WRENCH.get() && this.isLookingAtHousing(state, localHitVec))
                 {
-                    pumpTileEntity.cyclePowerMode();
+                    pumpBlockEntity.cyclePowerMode();
                     this.invalidatePipeNetwork(world, pos);
                     Vector3d vec = result.getLocation();
                     world.playSound(null, vec.x(), vec.y(), vec.z(), SoundEvents.NETHERITE_BLOCK_HIT, SoundCategory.BLOCKS, 1.0F, 0.5F + 0.1F * world.random.nextFloat());
@@ -119,10 +119,10 @@ public class FluidPumpBlock extends FluidPipeBlock
     {
         if(!state.is(replaceState.getBlock()))
         {
-            TileEntity tileEntity = world.getBlockEntity(pos);
-            if(tileEntity instanceof PumpTileEntity)
+            BlockEntity blockEntity = world.getBlockEntity(pos);
+            if(blockEntity instanceof PumpBlockEntity)
             {
-                ((PumpTileEntity) tileEntity).removePumpFromPipes();
+                ((PumpBlockEntity) blockEntity).removePumpFromPipes();
             }
         }
         super.onRemove(state, world, pos, replaceState, what);
@@ -133,10 +133,10 @@ public class FluidPumpBlock extends FluidPipeBlock
     {
         super.invalidatePipeNetwork(world, pos);
 
-        TileEntity tileEntity = world.getBlockEntity(pos);
-        if(tileEntity instanceof PumpTileEntity)
+        BlockEntity blockEntity = world.getBlockEntity(pos);
+        if(blockEntity instanceof PumpBlockEntity)
         {
-            ((PumpTileEntity) tileEntity).invalidatePipeNetwork();
+            ((PumpBlockEntity) blockEntity).invalidatePipeNetwork();
         }
     }
 
@@ -157,10 +157,10 @@ public class FluidPumpBlock extends FluidPipeBlock
     public BlockState getDisabledState(BlockState state, World world, BlockPos pos)
     {
         boolean disabled = false;
-        TileEntity tileEntity = world.getBlockEntity(pos);
-        if(tileEntity instanceof PumpTileEntity)
+        BlockEntity blockEntity = world.getBlockEntity(pos);
+        if(blockEntity instanceof PumpBlockEntity)
         {
-            PumpTileEntity pump = (PumpTileEntity) tileEntity;
+            PumpBlockEntity pump = (PumpBlockEntity) blockEntity;
             disabled = !pump.getPowerMode().test(pump);
         }
         state = state.setValue(DISABLED, disabled);
@@ -184,8 +184,8 @@ public class FluidPumpBlock extends FluidPipeBlock
 
     @Nullable
     @Override
-    public PumpTileEntity createTileEntity(BlockState state, IBlockReader world)
+    public PumpBlockEntity createBlockEntity(BlockState state, IBlockReader world)
     {
-        return new PumpTileEntity();
+        return new PumpBlockEntity();
     }
 }
